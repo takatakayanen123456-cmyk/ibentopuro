@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title data-i18n="meta_title">サードドア・プロデューサー | イベント 進行表 タイムキーパー アプリ &amp; セミナー 損益分岐点 計算 ツール</title>
+  <meta name="description" data-i18n="meta_desc" content="舞台袖 カウントダウン タイマー オフライン対応。イベント運営 キューシート 作成 無料・イベント 機材リスト チェックリスト 共有・収支計算が1つで完結する現場ディレクター専用ツール。">
+  <meta name="theme-color" content="#0f172a">
+  <!-- Google AdSense (本番ID ca-pub-8713063737815422) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --ok: #16a34a;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+    body.dark-mode {
+      --bg: #050505;
+      --surface: #121212;
+      --surface-alt: #1e1e1e;
+      --text: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border: #2e2e32;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-text: #050505;
+      --accent: #14b8a6;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      direction: ltr;
+    }
+    .notice-bar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .notice-bar a {
+      color: var(--primary);
+      text-decoration: underline;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-box { display: flex; flex-direction: column; min-width: 200px; flex: 1; }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .brand-sub { font-size: 0.75rem; color: var(--text-muted); }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    select, input, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      width: 100%;
+      max-width: 100%;
+    }
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 8px;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+    .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-danger { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+    .btn-warn { background: var(--warn); color: #000000; border-color: var(--warn); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+    .main-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    /* Google AdSense 本番用コンテナ（display:block・高さ固定なし） */
+    .ad-slot {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 12px auto;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .project-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      .project-bar { grid-template-columns: 1.3fr 1.2fr auto; align-items: end; }
+    }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 10px 4px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .badge-ok { background: rgba(22, 163, 74, 0.18); color: var(--ok); }
+    .badge-warn { background: rgba(217, 119, 6, 0.2); color: var(--warn); }
+    .badge-danger { background: rgba(220, 38, 38, 0.2); color: var(--danger); }
+    .role-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .role-pa { background: #2563eb; }
+    .role-light { background: #d97706; }
+    .role-video { background: #7c3aed; }
+    .role-mc { background: #0d9488; }
+    .role-stage { background: #dc2626; }
+    .role-other { background: #475569; }
+    .cue-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .cue-item.done { opacity: 0.65; border-left: 5px solid var(--ok); }
+    .cue-item.running { border: 2px solid var(--primary); }
+    .cue-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cue-time-pill {
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .cue-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 720px) {
+      .cue-inputs { grid-template-columns: 115px 85px 1.4fr 1fr 1.3fr; }
+    }
+    .cue-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .currency-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .kpi-val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; word-break: break-all; }
+    .progress-wrap {
+      margin-top: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-fill.ok { background: var(--ok); }
+    .progress-fill.danger { background: var(--danger); }
+    .disclaimer-inline {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--warn);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .gear-row {
+      display: grid;
+      grid-template-columns: auto 1fr 80px 120px auto;
+      gap: 6px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 7px;
+      background: var(--surface);
+    }
+    @media (max-width: 600px) {
+      .gear-row { grid-template-columns: auto 1fr auto; }
+      .gear-row .gear-qty { grid-column: 2; }
+      .gear-row .gear-tag { grid-column: 2; }
+    }
+    .export-preview {
+      width: 100%;
+      min-height: 200px;
+      font-family: monospace;
+      font-size: 16px;
+      white-space: pre-wrap;
+    }
+    .seo-guide {
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .seo-guide h2 { font-size: 1.08rem; margin-bottom: 10px; color: var(--text); }
+    .seo-guide h3 { font-size: 0.94rem; margin: 14px 0 6px; color: var(--primary); }
+    .seo-guide p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.65; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (min-width: 640px) { .guide-grid { grid-template-columns: repeat(2, 1fr); } }
+    .guide-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .guide-card strong { display: block; font-size: 0.9rem; margin-bottom: 4px; color: var(--text); }
+    .guide-card span { font-size: 0.82rem; color: var(--text-muted); }
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .app-footer {
+      max-width: 1200px;
+      margin: 16px auto 0;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+    .footer-links a, .footer-links button {
+      color: var(--primary);
+      text-decoration: underline;
+      font-weight: 700;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .prompter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #050505;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      text-align: center;
+    }
+    .prompter-overlay.open { display: flex; }
+    .prompter-overlay.warn-yellow { background: #ca8a04; color: #050505; }
+    .prompter-overlay.warn-red { background: #dc2626; color: #ffffff; }
+    @keyframes blinkAlert {
+      0%, 100% { background: #dc2626; color: #ffffff; }
+      50% { background: #050505; color: #ef4444; }
+    }
+    .prompter-overlay.overtime-blink { animation: blinkAlert 0.9s infinite; }
+    .prompter-digits {
+      font-family: monospace;
+      font-size: clamp(3.8rem, 18vw, 12rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .prompter-flash-msg {
+      background: #ffffff;
+      color: #050505;
+      font-size: clamp(1.2rem, 4vw, 2.2rem);
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 8px auto;
+      max-width: 90%;
+      display: none;
+      animation: flashMsg 0.8s infinite alternate;
+    }
+    .prompter-flash-msg.show { display: block; }
+    @keyframes flashMsg {
+      from { background: #facc15; color: #000000; }
+      to { background: #dc2626; color: #ffffff; }
+    }
+    .prompter-msg-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 680px;
+      margin: 0 auto 10px;
+    }
+    .prompter-msg-bar input {
+      flex: 1;
+      min-width: 180px;
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+    .toast-msg {
+      position: fixed;
+      top: 68px;
+      right: 14px;
+      z-index: 95;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .toast-msg.show { display: block; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .notice-bar, .app-header, .tabs, .project-actions, .ad-slot,
+      .seo-guide, .app-footer, .btn, .prompter-overlay, .modal-backdrop, .toast-msg {
+        display: none !important;
+      }
+      .main-container { max-width: 100%; padding: 0; }
+      .card { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+      .tab-panel { display: block !important; margin-bottom: 12px; }
+      #tab-finance { display: none !important; }
+      .cue-item { border: 1px solid #94a3b8 !important; padding: 6px !important; }
+      .export-preview { min-height: auto; border: none !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <div class="notice-bar">
+    <span data-i18n="notice_text">当ツールはブラウザ内（LocalStorage）のみで動作する無料オフラインツールです。計算結果・タイマーは参考目安です。</span>
+    <button type="button" id="openTermsFromNotice" style="background:none;border:none;color:var(--primary);text-decoration:underline;font-weight:700;cursor:pointer;font-size:0.78rem;" data-i18n="link_terms">利用規約・免責事項</button>
+  </div>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-box">
+        <h1 class="brand-title" data-i18n="h1_title">サードドア・プロデューサー｜イベント 進行表 タイムキーパー アプリ＆収支計算</h1>
+        <span class="brand-sub" data-i18n="app_subtitle">ThirdDoor Producer v2 — 完全オフライン舞台袖キュー＆損益管理</span>
+      </div>
+      <div class="header-controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;min-width:130px;">
+          <option value="auto" data-i18n="lang_auto">🌐 AUTO (自動)</option>
+          <option value="ja">日本語 (JA)</option>
+          <option value="en">English (EN)</option>
+          <option value="zh">简体中文 (ZH)</option>
+          <option value="ko">한국어 (KO)</option>
+          <option value="es">Español (ES)</option>
+          <option value="pt">Português (PT)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="de">Deutsch (DE)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="btn btn-sm" data-i18n="btn_dark_mode">🌙 舞台袖ダーク</button>
+        <button type="button" id="shareAppBtn" class="btn btn-sm btn-accent" data-i18n="btn_share_app">🔗 スタッフに紹介</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- AdSense 上部ユニットスロット -->
+    <div class="ad-slot" id="adSlotTop">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8713063737815422"
+           data-ad-slot="6346072913"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- 案件管理バー（JSONバックアップ＆復元機能つき） -->
+    <section class="card" aria-label="Project Manager">
+      <div class="project-bar">
+        <div>
+          <label class="field-label" for="projectSelect" data-i18n="lbl_select_event">保存済みイベント案件</label>
+          <select id="projectSelect"></select>
+        </div>
+        <div>
+          <label class="field-label" for="eventNameInput" data-i18n="lbl_event_name">イベント名・開催日メモ</label>
+          <input type="text" id="eventNameInput" data-i18n-placeholder="ph_event_name" placeholder="例: 第5回 地域ビジネスセミナー 2026/12/20">
+        </div>
+        <div class="project-actions">
+          <button type="button" id="newProjectBtn" class="btn btn-sm" data-i18n="btn_new_event">＋ 新規作成</button>
+          <button type="button" id="cloneProjectBtn" class="btn btn-sm btn-warn" data-i18n="btn_clone_event">📋 複製して再利用</button>
+          <button type="button" id="saveProjectBtn" class="btn btn-sm btn-primary" data-i18n="btn_save_event">💾 保存</button>
+          <button type="button" id="deleteProjectBtn" class="btn btn-sm btn-danger" data-i18n="btn_delete_event">🗑 削除</button>
+          <button type="button" id="exportJsonBtn" class="btn btn-sm" data-i18n="btn_json_export">⬇ JSON保存</button>
+          <button type="button" id="importJsonBtn" class="btn btn-sm" data-i18n="btn_json_import">⬆ JSON復元</button>
+          <input type="file" id="importJsonFileInput" accept="application/json,.json" style="display:none;">
+        </div>
+      </div>
+    </section>
+
+    <!-- ナビゲーションタブ -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="schedule" data-i18n="tab_schedule">⏱ ステージ進行</button>
+      <button type="button" class="tab-btn" data-tab="finance" data-i18n="tab_finance">💴 収支・損益分岐</button>
+      <button type="button" class="tab-btn" data-tab="gear" data-i18n="tab_gear">🎒 機材・手配</button>
+      <button type="button" class="tab-btn" data-tab="export" data-i18n="tab_export">📤 キュー出力</button>
+    </nav>
+
+    <!-- TAB 1: 分刻みステージ進行＆タイムキーパー -->
+    <section id="tab-schedule" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="sec_schedule_title">分刻みステージ進行表 &amp; リアルタイム・タイムキーパー</span>
+          <button type="button" id="addCueBtn" class="btn btn-sm btn-primary" data-i18n="btn_add_cue">＋ セクション追加</button>
+        </div>
+        <div class="status-strip">
+          <div>
+            <span class="field-label" style="display:inline;" data-i18n="lbl_end_estimate">最終終了予定:</span>
+            <strong id="totalEndTime">--:--</strong>
+            <span style="margin-left:10px;" class="field-label" data-i18n="lbl_delay_status">現在の押し・巻き:</span>
+            <span id="delayBadge" class="badge badge-ok">±0 min</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="resetChecksBtn" class="btn btn-sm" data-i18n="btn_reset_checks">🔄 完了チェック解除</button>
+          </div>
+        </div>
+        <div id="cueListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: スポンサー協賛＆収支・損益分岐点・目標利益逆算シミュレーター -->
+    <section id="tab-finance" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="sec_finance_title">スポンサー協賛 &amp; 収支・損益分岐点シミュレーター</span>
+          <button type="button" id="copyFinanceBtn" class="btn btn-sm btn-accent" data-i18n="btn_copy_finance">📊 収支サマリーをコピー</button>
+        </div>
+        <div class="currency-chips">
+          <span class="field-label" style="margin:0;" data-i18n="lbl_currency">通貨記号:</span>
+          <button type="button" class="btn btn-sm currency-preset" data-curr="¥">¥</button>
+          <button type="button" class="btn btn-sm currency-preset" data-curr="$">$</button>
+          <button type="button" class="btn btn-sm currency-preset" data-curr="€">€</button>
+          <button type="button" class="btn btn-sm currency-preset" data-curr="£">£</button>
+          <button type="button" class="btn btn-sm currency-preset" data-curr="₩">₩</button>
+          <input type="text" id="currencyInput" maxlength="5" value="¥" style="width:78px;" aria-label="Currency Symbol">
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="fixedCostInput" data-i18n="lbl_fixed_cost">固定費合計（会場費・機材・印刷等）</label>
+            <input type="number" id="fixedCostInput" min="0" step="any" value="50000">
+          </div>
+          <div>
+            <label class="field-label" for="sponsorIncomeInput" data-i18n="lbl_sponsor_income">スポンサー協賛金・補助金合計</label>
+            <input type="number" id="sponsorIncomeInput" min="0" step="any" value="20000">
+          </div>
+          <div>
+            <label class="field-label" for="targetProfitInput" data-i18n="lbl_target_profit">目標利益額（逆算シミュレーション用）</label>
+            <input type="number" id="targetProfitInput" min="0" step="any" value="30000">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label class="field-label" for="feeRateInput" data-i18n="lbl_fee_rate">チケット決済・プラットフォーム手数料率（% 任意入力）</label>
+          <input type="number" id="feeRateInput" min="0" max="99" step="0.1" value="5.0" style="max-width:200px;">
+        </div>
+
+        <div style="margin-top:12px;">
+          <span class="field-label" data-i18n="lbl_ticket_tiers">チケット種別（最大3枠：単価 × 目標人数）</span>
+          <div class="grid-3">
+            <div class="card" style="margin:0;padding:10px;">
+              <input type="text" id="t1Name" value="一般チケット" style="margin-bottom:6px;">
+              <label class="field-label" data-i18n="lbl_unit_price">単価</label>
+              <input type="number" id="t1Price" min="0" step="any" value="3000" style="margin-bottom:6px;">
+              <label class="field-label" data-i18n="lbl_headcount">予定人数</label>
+              <input type="number" id="t1Count" min="0" step="1" value="15">
+            </div>
+            <div class="card" style="margin:0;padding:10px;">
+              <input type="text" id="t2Name" value="早割チケット" style="margin-bottom:6px;">
+              <label class="field-label" data-i18n="lbl_unit_price">単価</label>
+              <input type="number" id="t2Price" min="0" step="any" value="2000" style="margin-bottom:6px;">
+              <label class="field-label" data-i18n="lbl_headcount">予定人数</label>
+              <input type="number" id="t2Count" min="0" step="1" value="10">
+            </div>
+            <div class="card" style="margin:0;padding:10px;">
+              <input type="text" id="t3Name" value="VIP / 無料招待枠" style="margin-bottom:6px;">
+              <label class="field-label" data-i18n="lbl_unit_price">単価</label>
+              <input type="number" id="t3Price" min="0" step="any" value="0" style="margin-bottom:6px;">
+              <label class="field-label" data-i18n="lbl_headcount">予定人数</label>
+              <input type="number" id="t3Count" min="0" step="1" value="5">
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="field-label" data-i18n="kpi_net_revenue">実質売上（手数料控除後＋協賛）</span>
+            <div class="kpi-val" id="kpiNetRevenue">¥0</div>
+          </div>
+          <div class="kpi-box">
+            <span class="field-label" data-i18n="kpi_net_profit">想定集客時の最終純利益</span>
+            <div class="kpi-val" id="kpiNetProfit">¥0</div>
+          </div>
+          <div class="kpi-box">
+            <span class="field-label" data-i18n="kpi_breakeven_pax">損益分岐（有料枠あと何人）</span>
+            <div class="kpi-val" id="kpiBreakevenPax">0</div>
+          </div>
+          <div class="kpi-box">
+            <span class="field-label" data-i18n="kpi_needed_sponsor">赤字解消に必要な追加協賛額</span>
+            <div class="kpi-val" id="kpiNeededSponsor">¥0</div>
+          </div>
+          <div class="kpi-box" style="grid-column: span 2;">
+            <span class="field-label" data-i18n="kpi_target_extra_pax">目標利益達成に必要な追加チケット枚数（有料枠・切上）</span>
+            <div class="kpi-val" id="kpiTargetExtraPax">0</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label-row">
+            <span data-i18n="lbl_finance_bar">固定費回収バランス（売上 ÷ 固定費）</span>
+            <span id="financeRatioText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="financeProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="disclaimer-inline" data-i18n="disclaimer_result">
+          【免責事項】本シミュレーターの収支・損益分岐点の算出結果は概算目安であり、正確性やイベントの黒字化・成功を保証するものではありません。税務・会計処理や契約判断に伴う損害・トラブルについて運営者は一切の責任を負いません。
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 機材・現場手配チェックリスト -->
+    <section id="tab-gear" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="sec_gear_title">機材・現場手配チェックリスト（数量・区分管理）</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="resetGearChecksBtn" class="btn btn-sm btn-warn" data-i18n="btn_reset_gear">🔄 チェック全解除（撤収リセット）</button>
+            <button type="button" id="addGearBtn" class="btn btn-sm btn-primary" data-i18n="btn_add_gear">＋ 項目追加</button>
+          </div>
+        </div>
+        <div class="progress-wrap" style="margin-top:0;margin-bottom:12px;">
+          <div class="progress-label-row">
+            <span data-i18n="lbl_gear_progress">機材・持ち物チェック進捗</span>
+            <span id="gearProgressText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="gearProgressBar" class="progress-fill ok"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <select id="gearCatFilter" style="width:auto;min-width:160px;">
+            <option value="all" data-i18n="cat_all">すべて表示</option>
+            <option value="prep" data-i18n="cat_prep">事前準備</option>
+            <option value="onsite" data-i18n="cat_onsite">当日持ち物</option>
+            <option value="strike" data-i18n="cat_strike">撤収確認</option>
+          </select>
+        </div>
+        <div id="gearListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: キューシート＆機材リスト一括コピー＆A4印刷出力 -->
+    <section id="tab-export" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="sec_export_title">キューシート＆機材リスト一括コピー（全体 / 担当者別）</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label class="field-label" for="staffFilterSelect" data-i18n="lbl_staff_filter">出力対象（全体 / 担当者別抜粋）</label>
+            <select id="staffFilterSelect">
+              <option value="__ALL__" data-i18n="opt_all_staff">全体版（すべての進行・機材）</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:end;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="copyCueSheetBtn" class="btn btn-primary" data-i18n="btn_copy_cuesheet">📋 テキスト一括コピー</button>
+            <button type="button" id="printCueSheetBtn" class="btn" data-i18n="btn_print_cue">🖨 印刷 / PDF保存</button>
+            <button type="button" id="shareFromExportBtn" class="btn btn-accent" data-i18n="btn_share_staff">🔗 スタッフにアプリ紹介</button>
+          </div>
+        </div>
+        <textarea id="exportPreviewArea" class="export-preview" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- AdSense 結果画面下ユニットスロット -->
+    <div class="ad-slot" id="adSlotMid">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8713063737815422"
+           data-ad-slot="8178029333"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- SEO・AdSense対策 充実解説記事＆4カードメリット＆FAQ6問 -->
+    <article class="seo-guide">
+      <h2 data-i18n="seo_h2">イベント 進行表 タイムキーパー アプリ＆舞台袖 カウントダウン タイマー活用ガイド</h2>
+      <p data-i18n="seo_p1">サードドア・プロデューサー（ThirdDoor Producer v2）は、地下ホールや電波の届かない会場でも100%動作する完全オフライン対応のイベント運営 キューシート 作成 無料ツールです。分刻みのタイムスケジュール管理、押した時間の玉突き再計算、登壇者向け全画面カンペ表示、セミナー 損益分岐点 計算 ツール、イベント 機材リスト チェックリスト 共有を1画面で完結できます。</p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <strong data-i18n="guide_c1_t">1. 玉突き再計算＆役割色分け</strong>
+          <span data-i18n="guide_c1_d">進行が押しても「+5分」「+10分」ボタンで以降の予定時刻を自動スライド。PA・照明・映像・司会・舞台の色分けバッジで出番が一目で分かります。</span>
+        </div>
+        <div class="guide-card">
+          <strong data-i18n="guide_c2_t">2. 安全設計の全画面カンペ</strong>
+          <span data-i18n="guide_c2_d">画面スリープ防止（Wake Lock）、残り時間バイブ通知、緊急メッセージ割り込み点滅、暗闇での誤操作を防ぐ長押し画面ロックを搭載しています。</span>
+        </div>
+        <div class="guide-card">
+          <strong data-i18n="guide_c3_t">3. 損益分岐＆目標利益逆算</strong>
+          <span data-i18n="guide_c3_d">通貨記号切替・最大3種のチケット価格・決済手数料率に対応。固定費回収バーと目標利益達成に必要な追加チケット枚数を瞬時に算出します。</span>
+        </div>
+        <div class="guide-card">
+          <strong data-i18n="guide_c4_t">4. サーバーゼロ＆JSON引き継ぎ</strong>
+          <span data-i18n="guide_c4_d">入力データはすべてブラウザ内に安全保存。JSONファイルでのバックアップ・復元や、A4縦サイズの印刷用キューシート出力にも対応しています。</span>
+        </div>
+      </div>
+
+      <h3 data-i18n="faq_heading">よくある質問（FAQ）</h3>
+      <div class="faq-item">
+        <h3 data-i18n="seo_q1">Q. 現場で前のプログラムが10分押したときはどうすればいいですか？</h3>
+        <p data-i18n="seo_a1">各セクションの「+5分」「+10分」「-5分」ボタンを押すだけで、それ以降の全プログラムの開始・終了予定時刻が自動的に玉突きスライド再計算されます。</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="seo_q2">Q. 海外イベントや複数チケット価格の収支計算にも対応していますか？</h3>
+        <p data-i18n="seo_a2">¥・$・€・£・₩などの通貨記号切替、最大3種類のチケット価格枠、決済プラットフォーム手数料率（%）の任意設定に対応しており、実質手残り利益と損益分岐人数を即座に算出します。</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="seo_q3">Q. 無料イベント（チケット単価0円）で目標利益逆算するとエラーになりますか？</h3>
+        <p data-i18n="seo_a3">いいえ。有料チケット単価が0円以下の場合はゼロ除算エラーを防ぎ「算出不可（有料枠未設定）」と安全に表示されます。</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="seo_q4">Q. スマホをポケットに入れてもカンペタイマーを誤操作しませんか？</h3>
+        <p data-i18n="seo_a4">カンペ画面のロックボタンを押すと、緊急メッセージ欄・消去ボタンを含む画面上の全操作が無効化され、解除ボタンの約1秒長押しのみでロックが解除されます。</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="seo_q5">Q. 設営時の機材チェックを撤収時に使い回せますか？</h3>
+        <p data-i18n="seo_a5">機材タブの「チェック全解除（撤収リセット）」ボタンを1回押すだけで、リストを残したまま全チェックを外して撤収確認モードに切り替えられます。</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="seo_q6">Q. パソコンで作った進行表を現場のスマホへ移せますか？</h3>
+        <p data-i18n="seo_a6">案件管理バーの「JSON保存」でファイルを書き出し、スマホ側で「JSON復元」から読み込むだけでサーバー通信なしに全データを安全に移行できます。</p>
+      </div>
+    </article>
+
+    <footer class="app-footer">
+      <div class="footer-links">
+        <a href="./privacy.html" data-i18n="link_privacy">プライバシーポリシー (Privacy Policy)</a>
+        <button type="button" id="openTermsFromFooter" data-i18n="link_terms">利用規約・免責事項</button>
+      </div>
+      <p data-i18n="disclaimer_footer">【利用規約・免責事項】当アプリ（ThirdDoor Producer）が提供する進行管理・タイマー・収支計算等の機能および出力データの正確性・完全性・イベント運営の成功について、開発者・運営者は一切の保証を行いません。本アプリの利用または利用不能により生じた一切の損害・トラブルの責任はユーザー自身に帰属します。</p>
+    </footer>
+  </main>
+<!-- 全画面カンペ（カウントダウン）モード：Wake Lock・バイブ・緊急メッセージ・長押し画面ロック対応 -->
+  <div id="prompterOverlay" class="prompter-overlay" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="prompterCueTitle" style="font-size:1.15rem;font-weight:800;">SESSION TITLE</span>
+      <span id="prompterCueNote" style="font-size:0.95rem;opacity:0.9;">CUE MEMO</span>
+    </div>
+
+    <div>
+      <div id="prompterStatusText" style="font-size:1.05rem;font-weight:800;margin-bottom:6px;" data-i18n="prompter_running">本番進行中 / カウントダウン</div>
+      <div id="prompterFlashMsg" class="prompter-flash-msg"></div>
+      <div id="prompterDigits" class="prompter-digits">00:00</div>
+    </div>
+
+    <div>
+      <div class="prompter-msg-bar">
+        <input type="text" id="prompterMsgInput" data-i18n-placeholder="ph_urgent_msg" placeholder="緊急カンペ（例：マイク近づけて / 質疑なし）">
+        <button type="button" id="prompterMsgSendBtn" class="btn btn-sm btn-warn" data-i18n="btn_msg_show">⚡ 点滅表示</button>
+        <button type="button" id="prompterMsgClearBtn" class="btn btn-sm" data-i18n="btn_msg_clear">消去</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button type="button" id="prompterVibeBtn" class="btn btn-sm" data-i18n="btn_vibe_on">📳 バイブ: ON</button>
+        <button type="button" id="prompterPauseBtn" class="btn btn-warn" style="font-size:1rem;padding:10px 18px;" data-i18n="btn_pause_resume">⏯ 一時停止 / 再開</button>
+        <button type="button" id="prompterCloseBtn" class="btn btn-danger" style="font-size:1rem;padding:10px 18px;" data-i18n="btn_close_prompter">✖ カンペ終了</button>
+        <button type="button" id="prompterLockBtn" class="btn btn-sm btn-primary" data-i18n="btn_lock_screen">🔒 画面ロック</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 利用規約・法的免責モーダル（手動閲覧用のみ・初回ブロック表示なし） -->
+  <div id="termsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 style="font-size:1.12rem;margin-bottom:10px;" data-i18n="modal_terms_title">利用規約・法的免責事項</h2>
+      <p style="font-size:0.88rem;line-height:1.65;margin-bottom:14px;" data-i18n="modal_terms_body">
+        サードドア・プロデューサー（ThirdDoor Producer v2）は、完全に端末内（LocalStorage）で動作する無料のイベント進行・収支計算ツールです。外部APIやサーバーへのデータ送信は一切行いません。本ツールが提供するタイムキーパー表示、収支・損益分岐点・目標利益逆算、キューシート出力等の正確性・完全性およびイベント運営の成功について、開発者・運営者は一切の保証を行いません。本ツールの利用または不具合等により生じた損害・トラブルの責任はすべてユーザー自身に帰属します。
+      </p>
+      <button type="button" id="closeTermsBtn" class="btn btn-primary" style="width:100%;padding:11px;" data-i18n="btn_close_modal">閉じる</button>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      ja: {
+        meta_title: "サードドア・プロデューサー | イベント 進行表 タイムキーパー アプリ & セミナー 損益分岐点 計算 ツール",
+        meta_desc: "舞台袖 カウントダウン タイマー オフライン対応。イベント運営 キューシート 作成 無料・イベント 機材リスト チェックリスト 共有・収支計算が1つで完結する現場ディレクター専用ツール。",
+        notice_text: "当ツールはブラウザ内（LocalStorage）のみで動作する無料オフラインツールです。計算結果・タイマーは参考目安です。",
+        link_terms: "利用規約・免責事項",
+        h1_title: "サードドア・プロデューサー｜イベント 進行表 タイムキーパー アプリ＆収支計算",
+        app_subtitle: "ThirdDoor Producer v2 — 完全オフライン舞台袖キュー＆損益管理",
+        lang_auto: "🌐 AUTO (自動)",
+        btn_dark_mode: "🌙 舞台袖ダーク",
+        btn_light_mode: "☀️ ライト表示",
+        btn_share_app: "🔗 スタッフに紹介",
+        lbl_select_event: "保存済みイベント案件",
+        lbl_event_name: "イベント名・開催日メモ",
+        ph_event_name: "例: 第5回 地域ビジネスセミナー 2026/12/20",
+        btn_new_event: "＋ 新規作成",
+        btn_clone_event: "📋 複製して再利用",
+        btn_save_event: "💾 保存",
+        btn_delete_event: "🗑 削除",
+        btn_json_export: "⬇ JSON保存",
+        btn_json_import: "⬆ JSON復元",
+        tab_schedule: "⏱ ステージ進行",
+        tab_finance: "💴 収支・損益分岐",
+        tab_gear: "🎒 機材・手配",
+        tab_export: "📤 キュー出力",
+        sec_schedule_title: "分刻みステージ進行表 & リアルタイム・タイムキーパー",
+        btn_add_cue: "＋ セクション追加",
+        lbl_end_estimate: "最終終了予定:",
+        lbl_delay_status: "現在の押し・巻き:",
+        btn_reset_checks: "🔄 完了チェック解除",
+        sec_finance_title: "スポンサー協賛 & 収支・損益分岐点シミュレーター",
+        btn_copy_finance: "📊 収支サマリーをコピー",
+        lbl_currency: "通貨記号:",
+        lbl_fixed_cost: "固定費合計（会場費・機材・印刷等）",
+        lbl_sponsor_income: "スポンサー協賛金・補助金合計",
+        lbl_target_profit: "目標利益額（逆算シミュレーション用）",
+        lbl_fee_rate: "チケット決済・プラットフォーム手数料率（% 任意入力）",
+        lbl_ticket_tiers: "チケット種別（最大3枠：単価 × 目標人数）",
+        lbl_unit_price: "単価",
+        lbl_headcount: "予定人数",
+        kpi_net_revenue: "実質売上（手数料控除後＋協賛）",
+        kpi_net_profit: "想定集客時の最終純利益",
+        kpi_breakeven_pax: "損益分岐（有料枠あと何人）",
+        kpi_needed_sponsor: "赤字解消に必要な追加協賛額",
+        kpi_target_extra_pax: "目標利益達成に必要な追加チケット枚数（有料枠・切上）",
+        lbl_finance_bar: "固定費回収バランス（売上 ÷ 固定費）",
+        msg_calc_na: "算出不可（有料枠未設定）",
+        disclaimer_result: "【免責事項】本シミュレーターの収支・損益分岐点の算出結果は概算目安であり、正確性やイベントの黒字化・成功を保証するものではありません。税務・会計処理や契約判断に伴う損害・トラブルについて運営者は一切の責任を負いません。",
+        sec_gear_title: "機材・現場手配チェックリスト（数量・区分管理）",
+        btn_reset_gear: "🔄 チェック全解除（撤収リセット）",
+        btn_add_gear: "＋ 項目追加",
+        lbl_gear_progress: "機材・持ち物チェック進捗",
+        cat_all: "すべて表示",
+        cat_prep: "事前準備",
+        cat_onsite: "当日持ち物",
+        cat_strike: "撤収確認",
+        sec_export_title: "キューシート＆機材リスト一括コピー（全体 / 担当者別）",
+        lbl_staff_filter: "出力対象（全体 / 担当者別抜粋）",
+        opt_all_staff: "全体版（すべての進行・機材）",
+        btn_copy_cuesheet: "📋 テキスト一括コピー",
+        btn_print_cue: "🖨 印刷 / PDF保存",
+        btn_share_staff: "🔗 スタッフにアプリ紹介",
+        seo_h2: "イベント 進行表 タイムキーパー アプリ＆舞台袖 カウントダウン タイマー活用ガイド",
+        seo_p1: "サードドア・プロデューサー（ThirdDoor Producer v2）は、地下ホールや電波の届かない会場でも100%動作する完全オフライン対応のイベント運営 キューシート 作成 無料ツールです。分刻みのタイムスケジュール管理、押した時間の玉突き再計算、登壇者向け全画面カンペ表示、セミナー 損益分岐点 計算 ツール、イベント 機材リスト チェックリスト 共有を1画面で完結できます。",
+        guide_c1_t: "1. 玉突き再計算＆役割色分け",
+        guide_c1_d: "進行が押しても「+5分」「+10分」ボタンで以降の予定時刻を自動スライド。PA・照明・映像・司会・舞台の色分けバッジで出番が一目で分かります。",
+        guide_c2_t: "2. 安全設計の全画面カンペ",
+        guide_c2_d: "画面スリープ防止（Wake Lock）、残り時間バイブ通知、緊急メッセージ割り込み点滅、暗闇での誤操作を防ぐ長押し画面ロックを搭載しています。",
+        guide_c3_t: "3. 損益分岐＆目標利益逆算",
+        guide_c3_d: "通貨記号切替・最大3種のチケット価格・決済手数料率に対応。固定費回収バーと目標利益達成に必要な追加チケット枚数を瞬時に算出します。",
+        guide_c4_t: "4. サーバーゼロ＆JSON引き継ぎ",
+        guide_c4_d: "入力データはすべてブラウザ内に安全保存。JSONファイルでのバックアップ・復元や、A4縦サイズの印刷用キューシート出力にも対応しています。",
+        faq_heading: "よくある質問（FAQ）",
+        seo_q1: "Q. 現場で前のプログラムが10分押したときはどうすればいいですか？",
+        seo_a1: "各セクションの「+5分」「+10分」「-5分」ボタンを押すだけで、それ以降の全プログラムの開始・終了予定時刻が自動的に玉突きスライド再計算されます。",
+        seo_q2: "Q. 海外イベントや複数チケット価格の収支計算にも対応していますか？",
+        seo_a2: "¥・$・€・£・₩などの通貨記号切替、最大3種類のチケット価格枠、決済プラットフォーム手数料率（%）の任意設定に対応しており、実質手残り利益と損益分岐人数を即座に算出します。",
+        seo_q3: "Q. 無料イベント（チケット単価0円）で目標利益逆算するとエラーになりますか？",
+        seo_a3: "いいえ。有料チケット単価が0円以下の場合はゼロ除算エラーを防ぎ「算出不可（有料枠未設定）」と安全に表示されます。",
+        seo_q4: "Q. スマホをポケットに入れてもカンペタイマーを誤操作しませんか？",
+        seo_a4: "カンペ画面のロックボタンを押すと、緊急メッセージ欄・消去ボタンを含む画面上の全操作が無効化され、解除ボタンの約1秒長押しのみでロックが解除されます。",
+        seo_q5: "Q. 設営時の機材チェックを撤収時に使い回せますか？",
+        seo_a5: "機材タブの「チェック全解除（撤収リセット）」ボタンを1回押すだけで、リストを残したまま全チェックを外して撤収確認モードに切り替えられます。",
+        seo_q6: "Q. パソコンで作った進行表を現場のスマホへ移せますか？",
+        seo_a6: "案件管理バーの「JSON保存」でファイルを書き出し、スマホ側で「JSON復元」から読み込むだけでサーバー通信なしに全データを安全に移行できます。",
+        link_privacy: "プライバシーポリシー (Privacy Policy)",
+        disclaimer_footer: "【利用規約・免責事項】当アプリ（ThirdDoor Producer）が提供する進行管理・タイマー・収支計算等の機能および出力データの正確性・完全性・イベント運営の成功について、開発者・運営者は一切の保証を行いません。本アプリの利用または利用不能により生じた一切の損害・トラブルの責任はユーザー自身に帰属します。",
+        prompter_running: "本番進行中 / カウントダウン",
+        ph_urgent_msg: "緊急カンペ（例：マイク近づけて / 質疑なし）",
+        btn_msg_show: "⚡ 点滅表示",
+        btn_msg_clear: "消去",
+        btn_vibe_on: "📳 バイブ: ON",
+        btn_vibe_off: "🔕 バイブ: OFF",
+        btn_pause_resume: "⏯ 一時停止 / 再開",
+        btn_close_prompter: "✖ カンペ終了",
+        btn_lock_screen: "🔒 画面ロック",
+        btn_unlock_hold: "🔓 長押しで解除",
+        modal_terms_title: "利用規約・法的免責事項",
+        modal_terms_body: "サードドア・プロデューサー（ThirdDoor Producer v2）は、完全に端末内（LocalStorage）で動作する無料のイベント進行・収支計算ツールです。外部APIやサーバーへのデータ送信は一切行いません。本ツールが提供するタイムキーパー表示、収支・損益分岐点・目標利益逆算、キューシート出力等の正確性・完全性およびイベント運営の成功について、開発者・運営者は一切の保証を行いません。本ツールの利用または不具合等により生じた損害・トラブルの責任はすべてユーザー自身に帰属します。",
+        btn_close_modal: "閉じる",
+        lbl_start: "開始",
+        lbl_dur: "分数",
+        lbl_prog: "プログラム名",
+        lbl_staff: "役割・担当",
+        lbl_memo: "キューメモ",
+        btn_prompter: "📺 カンペ開始",
+        btn_done: "✔ 完了",
+        tag_own: "自前",
+        tag_venue: "会場備品",
+        tag_rental: "レンタル",
+        toast_saved: "案件を保存しました",
+        toast_cloned: "案件を複製しました",
+        toast_copied: "キューシートをコピーしました",
+        toast_finance_copied: "収支サマリーをコピーしました",
+        toast_shared: "紹介文とURLをコピーしました",
+        toast_json_exported: "JSONバックアップを保存しました",
+        toast_json_imported: "JSONデータを復元しました",
+        toast_json_invalid: "無効なバックアップファイルです",
+        toast_gear_reset: "機材チェックを全解除しました",
+        share_text: "完全オフラインで使えるイベント進行表・カンペタイマー＆収支計算ツール「サードドア・プロデューサー v2」"
+      },
+      en: {
+        meta_title: "ThirdDoor Producer | Event Run of Show Timer App Offline & Event Break Even Budget Calculator",
+        meta_desc: "Stage countdown cue timer for speakers, conference stage manager timekeeper, and event production checklist cue sheet. 100% offline web tool.",
+        notice_text: "This tool runs 100% locally in your browser (LocalStorage). Calculations and timers are estimates only.",
+        link_terms: "Terms & Disclaimer",
+        h1_title: "ThirdDoor Producer | Event Run of Show Timer App Offline & Budget Calc",
+        app_subtitle: "ThirdDoor Producer v2 — Offline Stage Cue Sheet & Break-Even Tool",
+        lang_auto: "🌐 AUTO",
+        btn_dark_mode: "🌙 Stage Dark",
+        btn_light_mode: "☀️ Light Mode",
+        btn_share_app: "🔗 Share with Crew",
+        lbl_select_event: "Saved Event Projects",
+        lbl_event_name: "Event Name & Date Memo",
+        ph_event_name: "e.g. Tech Meetup #5 2026/12/20",
+        btn_new_event: "+ New Event",
+        btn_clone_event: "📋 Clone Event",
+        btn_save_event: "💾 Save",
+        btn_delete_event: "🗑 Delete",
+        btn_json_export: "⬇ Export JSON",
+        btn_json_import: "⬆ Import JSON",
+        tab_schedule: "⏱ Run of Show",
+        tab_finance: "💴 Break-Even",
+        tab_gear: "🎒 Gear List",
+        tab_export: "📤 Cue Export",
+        sec_schedule_title: "Minute-by-Minute Run of Show & Live Timekeeper",
+        btn_add_cue: "+ Add Cue",
+        lbl_end_estimate: "Est. Finish:",
+        lbl_delay_status: "Schedule Offset:",
+        btn_reset_checks: "🔄 Reset Checks",
+        sec_finance_title: "Sponsor & Event Break-Even Budget Calculator",
+        btn_copy_finance: "📊 Copy Summary",
+        lbl_currency: "Currency Symbol:",
+        lbl_fixed_cost: "Total Fixed Costs (Venue, AV, Print)",
+        lbl_sponsor_income: "Total Sponsorship & Grants",
+        lbl_target_profit: "Target Profit (Reverse Calc)",
+        lbl_fee_rate: "Ticket Platform / Payment Fee Rate (%)",
+        lbl_ticket_tiers: "Ticket Tiers (Up to 3: Unit Price × Target Pax)",
+        lbl_unit_price: "Price",
+        lbl_headcount: "Pax",
+        kpi_net_revenue: "Net Revenue (After Fees + Sponsor)",
+        kpi_net_profit: "Projected Net Profit",
+        kpi_breakeven_pax: "Break-Even Paid Pax Needed",
+        kpi_needed_sponsor: "Extra Sponsor Needed to Break Even",
+        kpi_target_extra_pax: "Extra Paid Tickets for Target Profit (Ceil)",
+        lbl_finance_bar: "Fixed Cost Coverage (Revenue ÷ Fixed Cost)",
+        msg_calc_na: "N/A (No Paid Tier)",
+        disclaimer_result: "[Disclaimer] Financial and break-even calculations are estimates only. The developer does not guarantee accuracy or event profitability and assumes no liability for financial decisions.",
+        sec_gear_title: "Event Production Checklist (Qty & Source Tags)",
+        btn_reset_gear: "🔄 Uncheck All (Strike Reset)",
+        btn_add_gear: "+ Add Item",
+        lbl_gear_progress: "Gear Checklist Progress",
+        cat_all: "All Categories",
+        cat_prep: "Pre-Event Prep",
+        cat_onsite: "On-Site Bring",
+        cat_strike: "Strike / Teardown",
+        sec_export_title: "Copy Cue Sheet & Gear List (Full / By Crew Role)",
+        lbl_staff_filter: "Filter by Crew / Role",
+        opt_all_staff: "Full Cue Sheet (All Items)",
+        btn_copy_cuesheet: "📋 Copy Cue Sheet",
+        btn_print_cue: "🖨 Print / PDF",
+        btn_share_staff: "🔗 Invite Crew",
+        seo_h2: "Guide: Event Run of Show Timer App Offline & Stage Countdown Cue Timer",
+        seo_p1: "ThirdDoor Producer v2 is a 100% offline event production checklist cue sheet and conference stage manager timekeeper built for underground venues without cell signal. Manage minute-by-minute schedules, ripple-shift delayed sessions, run a full-screen speaker countdown timer, and calculate event break-even budgets.",
+        guide_c1_t: "1. Ripple Shift & Role Badges",
+        guide_c1_d: "Tap +5m or +10m to cascade-shift all following cues automatically. Color-coded badges (PA, Lighting, Video, MC, Stage) keep every crew member aligned.",
+        guide_c2_t: "2. Safe Full-Screen Prompter",
+        guide_c2_d: "Includes Wake Lock screen-on mode, optional vibration alerts, urgent flashing cue messages, and a 1-second hold screen lock to prevent accidental taps.",
+        guide_c3_t: "3. Break-Even & Target Profit",
+        guide_c3_d: "Switch currencies, configure up to 3 ticket tiers and platform fees. See cost coverage visually and calculate exact extra tickets needed for target profit.",
+        guide_c4_t: "4. Zero-Server & JSON Backup",
+        guide_c4_d: "All data stays locally in your browser. Export/import JSON backups between PC and mobile, and print clean A4 cue sheets via Print CSS.",
+        faq_heading: "Frequently Asked Questions (FAQ)",
+        seo_q1: "Q. How do I adjust the schedule when a keynote runs 10 minutes late?",
+        seo_a1: "Tap the +5m, +10m, or -5m ripple-shift buttons on any session to automatically recalculate start and end times for all subsequent cues.",
+        seo_q2: "Q. Does the break-even calculator support international currencies and platform fees?",
+        seo_a2: "Yes. Switch currency symbols (¥, $, €, £, ₩ or custom), set up to 3 ticket tiers, and enter custom payment fee percentages.",
+        seo_q3: "Q. What happens if I calculate target profit for a free event (price 0)?",
+        seo_a3: "Zero-division is safely handled: it displays 'N/A (No Paid Tier)' instead of Infinity or NaN.",
+        seo_q4: "Q. Can I prevent accidental taps while carrying my phone backstage?",
+        seo_a4: "Yes. Activating Screen Lock disables all controls including the urgent message input and clear button until you hold Unlock for ~1 second.",
+        seo_q5: "Q. Can I reuse my load-in gear checklist for teardown/strike?",
+        seo_a5: "Yes. Tap 'Uncheck All (Strike Reset)' to clear every checkmark instantly while keeping your full gear list intact.",
+        seo_q6: "Q. How do I transfer my schedule from PC to my phone?",
+        seo_a6: "Use 'Export JSON' on PC and 'Import JSON' on mobile—no server or account required.",
+        link_privacy: "Privacy Policy",
+        disclaimer_footer: "[Terms & Disclaimer] ThirdDoor Producer provides stage timing, cue sheets, and budget estimates 'as is' without warranty of accuracy or event success. All risks rest solely with the user.",
+        prompter_running: "ON STAGE / COUNTDOWN",
+        ph_urgent_msg: "Urgent cue (e.g. Closer to mic / Skip Q&A)",
+        btn_msg_show: "⚡ Flash",
+        btn_msg_clear: "Clear",
+        btn_vibe_on: "📳 Vibe: ON",
+        btn_vibe_off: "🔕 Vibe: OFF",
+        btn_pause_resume: "⏯ Pause / Resume",
+        btn_close_prompter: "✖ Exit",
+        btn_lock_screen: "🔒 Lock",
+        btn_unlock_hold: "🔓 Hold to Unlock",
+        modal_terms_title: "Terms & Legal Disclaimer",
+        modal_terms_body: "ThirdDoor Producer v2 runs 100% locally in your browser (LocalStorage) with zero server communication. The developer makes no warranties regarding the accuracy of timers, cue sheets, or financial calculations, nor the success of your event. You assume all responsibility and liability.",
+        btn_close_modal: "Close",
+        lbl_start: "Start",
+        lbl_dur: "Min",
+        lbl_prog: "Session Title",
+        lbl_staff: "Role/Crew",
+        lbl_memo: "Cue Memo",
+        btn_prompter: "📺 Cue Timer",
+        btn_done: "✔ Done",
+        tag_own: "Own",
+        tag_venue: "Venue",
+        tag_rental: "Rental",
+        toast_saved: "Event saved locally",
+        toast_cloned: "Event cloned",
+        toast_copied: "Cue sheet copied",
+        toast_finance_copied: "Finance summary copied",
+        toast_shared: "Share text & URL copied",
+        toast_json_exported: "JSON backup saved",
+        toast_json_imported: "JSON backup restored",
+        toast_json_invalid: "Invalid backup file",
+        toast_gear_reset: "All gear checks cleared",
+        share_text: "Check out ThirdDoor Producer v2 — 100% offline event run-of-show timer, speaker prompter & break-even calculator!"
+      },
+      zh: {
+        meta_title: "ThirdDoor Producer | 活动流程表计时器离线版 & 会议盈亏平衡计算器",
+        meta_desc: "专为现场导演打造的离线舞台倒计时提词器、活动提示单生成器、设备清单与预算盈亏计算工具。",
+        notice_text: "本工具完全在本地浏览器（LocalStorage）运行，计算与计时结果仅供参考。",
+        link_terms: "使用条款与免责声明",
+        h1_title: "ThirdDoor Producer｜活动流程表计时器与盈亏平衡计算器",
+        app_subtitle: "ThirdDoor Producer v2 — 100%离线舞台提示单与活动预算管理",
+        lang_auto: "🌐 AUTO (自动)",
+        btn_dark_mode: "🌙 后台暗黑",
+        btn_light_mode: "☀️ 浅色模式",
+        btn_share_app: "🔗 分享给团队",
+        lbl_select_event: "已保存的活动项目",
+        lbl_event_name: "活动名称与日期备注",
+        ph_event_name: "例: 第5届行业交流会 2026/12/20",
+        btn_new_event: "＋ 新建",
+        btn_clone_event: "📋 复制复用",
+        btn_save_event: "💾 保存",
+        btn_delete_event: "🗑 删除",
+        btn_json_export: "⬇ 导出JSON",
+        btn_json_import: "⬆ 导入JSON",
+        tab_schedule: "⏱ 舞台流程",
+        tab_finance: "💴 预算盈亏",
+        tab_gear: "🎒 设备清单",
+        tab_export: "📤 导出提示单",
+        sec_schedule_title: "分钟级舞台流程表 & 实时计时器",
+        btn_add_cue: "＋ 添加环节",
+        lbl_end_estimate: "预计结束:",
+        lbl_delay_status: "当前延迟/提前:",
+        btn_reset_checks: "🔄 重置完成状态",
+        sec_finance_title: "赞助与活动盈亏平衡模拟器",
+        btn_copy_finance: "📊 复制预算摘要",
+        lbl_currency: "货币符号:",
+        lbl_fixed_cost: "固定成本总计（场地、设备、印刷等）",
+        lbl_sponsor_income: "赞助商及补贴总金额",
+        lbl_target_profit: "目标利润（倒推票数）",
+        lbl_fee_rate: "票务平台/支付手续费率（%）",
+        lbl_ticket_tiers: "门票类型（最多3档：单价 × 预计人数）",
+        lbl_unit_price: "单价",
+        lbl_headcount: "预计人数",
+        kpi_net_revenue: "实际净收入（扣费后＋赞助）",
+        kpi_net_profit: "预计最终净利润",
+        kpi_breakeven_pax: "盈亏平衡还需付费人数",
+        kpi_needed_sponsor: "填补亏损所需额外赞助",
+        kpi_target_extra_pax: "达成目标利润还需门票（向上取整）",
+        lbl_finance_bar: "固定成本覆盖率（净收入 ÷ 固定成本）",
+        msg_calc_na: "无法计算（未设付费票）",
+        disclaimer_result: "【免责声明】本工具计算的收支与盈亏平衡结果仅供参考，不保证准确性或活动盈利。开发者概不负责。",
+        sec_gear_title: "设备与现场物料清单（数量与来源标签）",
+        btn_reset_gear: "🔄 全部取消勾选（撤场重置）",
+        btn_add_gear: "＋ 添加物料",
+        lbl_gear_progress: "设备核查进度",
+        cat_all: "显示全部",
+        cat_prep: "前期准备",
+        cat_onsite: "现场携带",
+        cat_strike: "撤场确认",
+        sec_export_title: "一键复制提示单与设备清单（完整版 / 按负责人）",
+        lbl_staff_filter: "筛选输出对象（全部 / 按负责人）",
+        opt_all_staff: "完整版（所有流程与设备）",
+        btn_copy_cuesheet: "📋 一键复制文本",
+        btn_print_cue: "🖨 打印 / PDF",
+        btn_share_staff: "🔗 推荐给团队",
+        seo_h2: "活动流程表计时器与舞台后台倒计时使用指南",
+        seo_p1: "ThirdDoor Producer v2 是一款无需网络即可在地下会场稳定运行的活动提示单与盈亏计算工具。支持一键顺延调整时间、全屏演讲倒计时、多票种测算及设备核查。",
+        guide_c1_t: "1. 一键顺延与角色徽章",
+        guide_c1_d: "点击+5分/+10分自动顺延后续时间。PA/灯光/视频/主持/舞台彩色徽章一目了然。",
+        guide_c2_t: "2. 安全全屏倒计时",
+        guide_c2_d: "支持屏幕常亮(Wake Lock)、震动提醒、紧急消息闪烁及1秒长按防误触锁屏。",
+        guide_c3_t: "3. 盈亏平衡与目标倒推",
+        guide_c3_d: "支持多币种、3档票价及手续费设置，实时显示成本覆盖率与目标利润所需票数。",
+        guide_c4_t: "4. 零服务器与JSON备份",
+        guide_c4_d: "所有数据保存在浏览器本地，支持JSON导入导出与A4竖版打印。",
+        faq_heading: "常见问题（FAQ）",
+        seo_q1: "Q. 现场前一个演讲超时10分钟怎么办？",
+        seo_a1: "点击该环节的“+5分”“+10分”“-5分”按钮，后续所有时间将自动顺延重算。",
+        seo_q2: "Q. 是否支持不同货币和多种票价计算？",
+        seo_a2: "支持自由切换 ¥、$、€、£、₩ 等货币符号，最多3种票价及手续费率。",
+        seo_q3: "Q. 免费活动（票价0元）计算目标利润会报错吗？",
+        seo_a3: "不会，系统会防止除零错误并显示“无法计算（未设付费票）”。",
+        seo_q4: "Q. 手机放口袋会误触倒计时吗？",
+        seo_a4: "锁定后包括紧急消息栏在内的所有按钮均失效，仅长按解锁按钮约1秒可解除。",
+        seo_q5: "Q. 进场检查过的设备清单撤场能复用吗？",
+        seo_a5: "点击“全部取消勾选（撤场重置）”即可保留清单并迅速进入撤场复核。",
+        seo_q6: "Q. 电脑做的流程表如何传到手机？",
+        seo_a6: "使用“导出JSON”保存文件，在手机端“导入JSON”即可离线迁移。",
+        link_privacy: "隐私政策 (Privacy Policy)",
+        disclaimer_footer: "【使用条款与免责声明】开发者不对本应用结果的准确性或活动成功作任何保证，一切风险由用户自行承担。",
+        prompter_running: "舞台进行中 / 倒计时",
+        ph_urgent_msg: "紧急提示（例：麦克风靠近点 / 取消提问）",
+        btn_msg_show: "⚡ 闪烁显示",
+        btn_msg_clear: "清除",
+        btn_vibe_on: "📳 震动: ON",
+        btn_vibe_off: "🔕 震动: OFF",
+        btn_pause_resume: "⏯ 暂停 / 继续",
+        btn_close_prompter: "✖ 退出",
+        btn_lock_screen: "🔒 锁定屏幕",
+        btn_unlock_hold: "🔓 长按解锁",
+        modal_terms_title: "使用条款与法律免责声明",
+        modal_terms_body: "本应用完全在本地浏览器（LocalStorage）运行，无任何服务器通信。开发者不保证计时、提示单或财务测算的准确性，亦不对活动结果负责。",
+        btn_close_modal: "关闭",
+        lbl_start: "开始",
+        lbl_dur: "分钟",
+        lbl_prog: "环节名称",
+        lbl_staff: "负责人/角色",
+        lbl_memo: "提示备注",
+        btn_prompter: "📺 全屏倒计时",
+        btn_done: "✔ 完成",
+        tag_own: "自带",
+        tag_venue: "场地设备",
+        tag_rental: "租赁",
+        toast_saved: "活动已保存",
+        toast_cloned: "活动已复制",
+        toast_copied: "提示单已复制",
+        toast_finance_copied: "预算摘要已复制",
+        toast_shared: "推荐语和链接已复制",
+        toast_json_exported: "JSON备份已保存",
+        toast_json_imported: "JSON数据已恢复",
+        toast_json_invalid: "无效的备份文件",
+        toast_gear_reset: "已重置所有设备勾选",
+        share_text: "推荐完全离线的活动流程计时器与预算工具：ThirdDoor Producer v2！"
+      },
+      ko: {
+        meta_title: "ThirdDoor Producer | 오프라인 행사 큐시트 타이머 & 세미나 손익분기점 계산기",
+        meta_desc: "무대 뒤 연사용 카운트다운 타이머, 행사 장비 체크리스트, 큐시트 무료 생성 및 정산 시뮬레이터를 하나로 해결하는 오프라인 도구.",
+        notice_text: "본 도구는 브라우저(LocalStorage) 내에서만 작동하는 무료 오프라인 도구입니다.",
+        link_terms: "이용약관·면책조항",
+        h1_title: "ThirdDoor Producer｜행사 진행표 타임키퍼 & 손익분기점 계산기",
+        app_subtitle: "ThirdDoor Producer v2 — 100% 오프라인 무대 큐시트 & 예산 관리",
+        lang_auto: "🌐 AUTO (자동)",
+        btn_dark_mode: "🌙 무대 다크모드",
+        btn_light_mode: "☀️ 라이트 모드",
+        btn_share_app: "🔗 스태프에게 공유",
+        lbl_select_event: "저장된 행사 프로젝트",
+        lbl_event_name: "행사명 및 날짜 메모",
+        ph_event_name: "예: 제5회 비즈니스 세미나 2026/12/20",
+        btn_new_event: "＋ 새 행사",
+        btn_clone_event: "📋 복제 재사용",
+        btn_save_event: "💾 저장",
+        btn_delete_event: "🗑 삭제",
+        btn_json_export: "⬇ JSON 저장",
+        btn_json_import: "⬆ JSON 복원",
+        tab_schedule: "⏱ 무대 진행",
+        tab_finance: "💴 수지·손익분기",
+        tab_gear: "🎒 장비·체크리스트",
+        tab_export: "📤 큐시트 출력",
+        sec_schedule_title: "분 단위 무대 진행표 & 실시간 타임키퍼",
+        btn_add_cue: "＋ 세션 추가",
+        lbl_end_estimate: "최종 종료 예정:",
+        lbl_delay_status: "현재 지연/단축:",
+        btn_reset_checks: "🔄 완료 체크 초기화",
+        sec_finance_title: "스폰서 협찬 & 수지·손익분기점 시뮬레이터",
+        btn_copy_finance: "📊 수지 요약 복사",
+        lbl_currency: "통화 기호:",
+        lbl_fixed_cost: "고정비 합계 (대관료, 장비, 인쇄 등)",
+        lbl_sponsor_income: "스폰서 협찬금·지원금 합계",
+        lbl_target_profit: "목표 이익 (역산 시뮬레이션)",
+        lbl_fee_rate: "티켓 결제·플랫폼 수수료율 (%)",
+        lbl_ticket_tiers: "티켓 권종 (최대 3개: 단가 × 목표 인원)",
+        lbl_unit_price: "단가",
+        lbl_headcount: "예상 인원",
+        kpi_net_revenue: "실질 매출 (수수료 공제 후＋협찬)",
+        kpi_net_profit: "예상 최종 순이익",
+        kpi_breakeven_pax: "손익분기 추가 유료 인원",
+        kpi_needed_sponsor: "적자 해소에 필요한 추가 협찬액",
+        kpi_target_extra_pax: "목표 이익 달성 추가 티켓 수 (올림)",
+        lbl_finance_bar: "고정비 회수율 (매출 ÷ 고정비)",
+        msg_calc_na: "산출 불가 (유료 권종 미설정)",
+        disclaimer_result: "[면책조항] 계산 결과는 참고용 개산치이며 정확성이나 행사 수익을 보장하지 않습니다.",
+        sec_gear_title: "장비·현장 준비 체크리스트 (수량·구분 관리)",
+        btn_reset_gear: "🔄 체크 전체 해제 (철수 리셋)",
+        btn_add_gear: "＋ 항목 추가",
+        lbl_gear_progress: "장비 체크 진행률",
+        cat_all: "전체 보기",
+        cat_prep: "사전 준비",
+        cat_onsite: "당일 지참물",
+        cat_strike: "철수 확인",
+        sec_export_title: "큐시트 및 장비 리스트 일괄 복사 (전체 / 담당자별)",
+        lbl_staff_filter: "출력 대상 (전체 / 담당자별 발췌)",
+        opt_all_staff: "전체 버전 (모든 진행 및 장비)",
+        btn_copy_cuesheet: "📋 텍스트 일괄 복사",
+        btn_print_cue: "🖨 인쇄 / PDF",
+        btn_share_staff: "🔗 스태프 초대",
+        seo_h2: "행사 진행표 타임키퍼 & 무대 뒤 카운트다운 타이머 활용 가이드",
+        seo_p1: "ThirdDoor Producer v2는 통신이 불안정한 지하 공연장에서도 100% 작동하는 오프라인 큐시트 및 행사 예산 계산 도구입니다.",
+        guide_c1_t: "1. 연쇄 재계산 & 역할 배지",
+        guide_c1_d: "+5분/+10분 버튼으로 이후 일정을 자동 조정하고 역할별 색상 배지로 출반을 한눈에 확인합니다.",
+        guide_c2_t: "2. 안전한 전체화면 프롬프터",
+        guide_c2_d: "화면 꺼짐 방지(Wake Lock), 진동 알림, 긴급 메시지 점멸 및 1초 길게 누르기 잠금을 지원합니다.",
+        guide_c3_t: "3. 손익분기 & 목표 이익 역산",
+        guide_c3_d: "다중 통화, 최대 3종 티켓, 수수료율 입력으로 목표 이익 달성 필요 매수를 즉시 산출합니다.",
+        guide_c4_t: "4. 서버 제로 & JSON 백업",
+        guide_c4_d: "모든 데이터는 브라우저에 저장되며 JSON 파일 백업/복원 및 A4 인쇄를 지원합니다.",
+        faq_heading: "자주 묻는 질문 (FAQ)",
+        seo_q1: "Q. 현장에서 앞 순서가 10분 지연되면 어떻게 하나요?",
+        seo_a1: "각 세션의 '+5분', '+10분', '-5분' 버튼을 누르면 이후 일정이 자동 재계산됩니다.",
+        seo_q2: "Q. 해외 통화 및 복수 티켓 가격 계산도 지원하나요?",
+        seo_a2: "네. ¥, $, €, £, ₩ 전환과 최대 3종 티켓, 수수료율 설정을 지원합니다.",
+        seo_q3: "Q. 무료 행사(단가 0원)에서 목표 이익 역산 시 오류가 나나요?",
+        seo_a3: "아니요. 0으로 나누기 오류 없이 '산출 불가 (유료 권종 미설정)'으로 표시됩니다.",
+        seo_q4: "Q. 이동 중 프롬프터 오작동을 막을 수 있나요?",
+        seo_a4: "화면 잠금 시 긴급 메시지 입력란을 포함한 모든 버튼이 비활성화되며 길게 눌러 해제합니다.",
+        seo_q5: "Q. 반입 체크리스트를 철수 시 재사용할 수 있나요?",
+        seo_a5: "'체크 전체 해제 (철수 리셋)' 버튼 한 번으로 쉽게 전환할 수 있습니다.",
+        seo_q6: "Q. PC에서 만든 큐시트를 스마트폰으로 옮길 수 있나요?",
+        seo_a6: "'JSON 저장' 후 모바일에서 'JSON 복원'으로 오프라인 이전이 가능합니다.",
+        link_privacy: "개인정보처리방침 (Privacy Policy)",
+        disclaimer_footer: "[이용약관 및 면책조항] 개발자는 결과의 정확성이나 행사 성공을 보증하지 않으며 책임은 사용자에게 있습니다.",
+        prompter_running: "무대 진행 중 / 카운트다운",
+        ph_urgent_msg: "긴급 메시지 (예: 마이크 가까이 / 질의 생략)",
+        btn_msg_show: "⚡ 점멸 표시",
+        btn_msg_clear: "지우기",
+        btn_vibe_on: "📳 진동: ON",
+        btn_vibe_off: "🔕 진동: OFF",
+        btn_pause_resume: "⏯ 일시정지 / 재개",
+        btn_close_prompter: "✖ 종료",
+        btn_lock_screen: "🔒 화면 잠금",
+        btn_unlock_hold: "🔓 길게 눌러 해제",
+        modal_terms_title: "이용약관 및 법적 면책조항",
+        modal_terms_body: "본 앱은 서버 통신 없이 브라우저(LocalStorage) 내에서만 작동하는 무료 행사 진행·정산 도구입니다. 개발자는 계산 결과의 정확성이나 행사 성공을 보장하지 않습니다.",
+        btn_close_modal: "닫기",
+        lbl_start: "시작",
+        lbl_dur: "분",
+        lbl_prog: "프로그램명",
+        lbl_staff: "담당/역할",
+        lbl_memo: "큐 메모",
+        btn_prompter: "📺 프롬프터",
+        btn_done: "✔ 완료",
+        tag_own: "개인 지참",
+        tag_venue: "행사장 비품",
+        tag_rental: "렌탈",
+        toast_saved: "행사가 저장되었습니다",
+        toast_cloned: "행사가 복제되었습니다",
+        toast_copied: "큐시트가 복사되었습니다",
+        toast_finance_copied: "수지 요약이 복사되었습니다",
+        toast_shared: "소개 문구와 URL이 복사되었습니다",
+        toast_json_exported: "JSON 백업이 저장되었습니다",
+        toast_json_imported: "JSON 데이터가 복원되었습니다",
+        toast_json_invalid: "유효하지 않은 백업 파일입니다",
+        toast_gear_reset: "장비 체크를 모두 해제했습니다",
+        share_text: "오프라인 행사 진행표·무대 타이머 & 손익 계산 도구 'ThirdDoor Producer v2'를 소개합니다!"
+      },
+      es: {
+        meta_title: "ThirdDoor Producer | Temporizador de Escenario Offline y Calculadora de Punto de Equilibrio",
+        meta_desc: "Cronómetro offline de escenario para ponentes, guion técnico (cue sheet), lista de equipos y simulador financiero.",
+        notice_text: "Esta herramienta funciona 100% en su navegador (LocalStorage). Los cálculos y tiempos son estimaciones.",
+        link_terms: "Términos y Descargo",
+        h1_title: "ThirdDoor Producer | Cronómetro de Escenario Offline y Presupuesto",
+        app_subtitle: "ThirdDoor Producer v2 — Guion Técnico Offline y Punto de Equilibrio",
+        lang_auto: "🌐 AUTO",
+        btn_dark_mode: "🌙 Modo Escenario",
+        btn_light_mode: "☀️ Modo Claro",
+        btn_share_app: "🔗 Compartir",
+        lbl_select_event: "Eventos Guardados",
+        lbl_event_name: "Nombre del Evento y Fecha",
+        ph_event_name: "ej. Seminario #5 2026/12/20",
+        btn_new_event: "+ Nuevo",
+        btn_clone_event: "📋 Clonar",
+        btn_save_event: "💾 Guardar",
+        btn_delete_event: "🗑 Borrar",
+        btn_json_export: "⬇ Exportar JSON",
+        btn_json_import: "⬆ Importar JSON",
+        tab_schedule: "⏱ Escaleta",
+        tab_finance: "💴 Equilibrio",
+        tab_gear: "🎒 Equipos",
+        tab_export: "📤 Exportar",
+        sec_schedule_title: "Escaleta Minuto a Minuto y Cronómetro en Vivo",
+        btn_add_cue: "+ Añadir Bloque",
+        lbl_end_estimate: "Fin Estimado:",
+        lbl_delay_status: "Desfase:",
+        btn_reset_checks: "🔄 Reiniciar Checks",
+        sec_finance_title: "Patrocinios y Calculadora de Punto de Equilibrio",
+        btn_copy_finance: "📊 Copiar Resumen",
+        lbl_currency: "Moneda:",
+        lbl_fixed_cost: "Costos Fijos Totales (Sede, AV, Impresión)",
+        lbl_sponsor_income: "Patrocinios y Subvenciones",
+        lbl_target_profit: "Ganancia Objetivo (Cálculo Inverso)",
+        lbl_fee_rate: "Comisión de Plataforma / Pago (%)",
+        lbl_ticket_tiers: "Tipos de Entrada (Hasta 3: Precio × Asistentes)",
+        lbl_unit_price: "Precio",
+        lbl_headcount: "Personas",
+        kpi_net_revenue: "Ingreso Neto (Tras Comisiones + Patroc.)",
+        kpi_net_profit: "Ganancia Neta Proyectada",
+        kpi_breakeven_pax: "Asistentes de Pago para Equilibrio",
+        kpi_needed_sponsor: "Patrocinio Extra para Cubrir Déficit",
+        kpi_target_extra_pax: "Entradas Extra para Ganancia Objetivo",
+        lbl_finance_bar: "Cobertura de Costos Fijos (Ingreso ÷ Costo)",
+        msg_calc_na: "N/A (Sin tarifa de pago)",
+        disclaimer_result: "[Descargo] Los cálculos son estimaciones de referencia. El desarrollador no garantiza exactitud ni rentabilidad.",
+        sec_gear_title: "Lista de Equipos y Producción (Cant. y Origen)",
+        btn_reset_gear: "🔄 Desmarcar Todo (Desmontaje)",
+        btn_add_gear: "+ Añadir Ítem",
+        lbl_gear_progress: "Progreso de Equipos",
+        cat_all: "Todas",
+        cat_prep: "Preparación",
+        cat_onsite: "En Sitio",
+        cat_strike: "Desmontaje",
+        sec_export_title: "Copiar Cue Sheet y Equipos (Completo / Por Rol)",
+        lbl_staff_filter: "Filtrar por Responsable",
+        opt_all_staff: "Versión Completa",
+        btn_copy_cuesheet: "📋 Copiar Texto",
+        btn_print_cue: "🖨 Imprimir / PDF",
+        btn_share_staff: "🔗 Invitar Crew",
+        seo_h2: "Guía: Cronómetro de Escenario Offline y Guion Técnico",
+        seo_p1: "ThirdDoor Producer v2 funciona 100% sin conexión en sótanos y salas sin señal.",
+        guide_c1_t: "1. Desplazamiento en Cascada y Roles",
+        guide_c1_d: "Ajusta +5m/-5m para recalcular automáticamente todo el evento con insignias de color.",
+        guide_c2_t: "2. Teleprompter Seguro",
+        guide_c2_d: "Incluye Wake Lock, vibración, mensajes urgentes parpadeantes y bloqueo por pulsación larga.",
+        guide_c3_t: "3. Equilibrio y Ganancia Objetivo",
+        guide_c3_d: "Soporta múltiples divisas, 3 niveles de entradas y comisiones.",
+        guide_c4_t: "4. Sin Servidores y Respaldo JSON",
+        guide_c4_d: "Guarda todo localmente y transfiere entre PC y móvil con JSON.",
+        faq_heading: "Preguntas Frecuentes (FAQ)",
+        seo_q1: "Q. ¿Qué hago si una ponencia se retrasa 10 minutos?",
+        seo_a1: "Pulse +5m, +10m o -5m para recalcular automáticamente las horas siguientes.",
+        seo_q2: "Q. ¿Soporta varias divisas y precios de entradas?",
+        seo_a2: "Sí. Cambie entre ¥, $, €, £, ₩ y configure hasta 3 tarifas y comisiones.",
+        seo_q3: "Q. ¿Da error si el evento es gratuito (precio 0)?",
+        seo_a3: "No. Muestra 'N/A (Sin tarifa de pago)' de forma segura.",
+        seo_q4: "Q. ¿Cómo evito toques accidentales en el cronómetro?",
+        seo_a4: "Active el bloqueo; solo se desbloquea manteniendo pulsado 1 segundo.",
+        seo_q5: "Q. ¿Puedo reutilizar la lista de equipos para el desmontaje?",
+        seo_a5: "Sí, pulse 'Desmarcar Todo (Desmontaje)'.",
+        seo_q6: "Q. ¿Cómo paso mi escaleta del PC al móvil?",
+        seo_a6: "Use 'Exportar JSON' e 'Importar JSON' sin servidores.",
+        link_privacy: "Política de Privacidad",
+        disclaimer_footer: "[Términos] ThirdDoor Producer se proporciona tal cual sin garantías de exactitud ni éxito.",
+        prompter_running: "EN ESCENARIO / CUENTA ATRÁS",
+        ph_urgent_msg: "Aviso urgente (ej. Acerque el micro)",
+        btn_msg_show: "⚡ Mostrar",
+        btn_msg_clear: "Borrar",
+        btn_vibe_on: "📳 Vibrar: ON",
+        btn_vibe_off: "🔕 Vibrar: OFF",
+        btn_pause_resume: "⏯ Pausa / Seguir",
+        btn_close_prompter: "✖ Salir",
+        btn_lock_screen: "🔒 Bloquear",
+        btn_unlock_hold: "🔓 Mantener 1s",
+        modal_terms_title: "Términos y Descargo Legal",
+        modal_terms_body: "Funciona 100% en LocalStorage sin enviar datos a servidores. Sin garantías sobre exactitud o resultados del evento.",
+        btn_close_modal: "Cerrar",
+        lbl_start: "Inicio",
+        lbl_dur: "Min",
+        lbl_prog: "Programa",
+        lbl_staff: "Rol/Crew",
+        lbl_memo: "Nota Cue",
+        btn_prompter: "📺 Cronómetro",
+        btn_done: "✔ Listo",
+        tag_own: "Propio",
+        tag_venue: "Sede",
+        tag_rental: "Alquiler",
+        toast_saved: "Evento guardado",
+        toast_cloned: "Evento clonado",
+        toast_copied: "Cue sheet copiado",
+        toast_finance_copied: "Resumen copiado",
+        toast_shared: "Enlace copiado",
+        toast_json_exported: "JSON exportado",
+        toast_json_imported: "JSON restaurado",
+        toast_json_invalid: "Archivo inválido",
+        toast_gear_reset: "Checks reiniciados",
+        share_text: "Prueba ThirdDoor Producer v2 — cronómetro de escenario y calculadora de eventos 100% offline."
+      },
+      pt: {
+        meta_title: "ThirdDoor Producer | Cronômetro de Palco Offline e Calculadora de Ponto de Equilíbrio",
+        meta_desc: "Cronômetro de palco offline para palestrantes, roteiro técnico (cue sheet), checklist de equipamentos e orçamento.",
+        notice_text: "Esta ferramenta funciona 100% no navegador (LocalStorage). Os resultados são estimativas.",
+        link_terms: "Termos e Isenção",
+        h1_title: "ThirdDoor Producer | Cronômetro de Palco Offline e Orçamento",
+        app_subtitle: "ThirdDoor Producer v2 — Roteiro Técnico Offline e Ponto de Equilíbrio",
+        lang_auto: "🌐 AUTO",
+        btn_dark_mode: "🌙 Modo Palco",
+        btn_light_mode: "☀️ Modo Claro",
+        btn_share_app: "🔗 Compartilhar",
+        lbl_select_event: "Eventos Salvos",
+        lbl_event_name: "Nome do Evento e Data",
+        ph_event_name: "ex. Seminário #5 2026/12/20",
+        btn_new_event: "+ Novo",
+        btn_clone_event: "📋 Clonar",
+        btn_save_event: "💾 Salvar",
+        btn_delete_event: "🗑 Excluir",
+        btn_json_export: "⬇ Exportar JSON",
+        btn_json_import: "⬆ Importar JSON",
+        tab_schedule: "⏱ Roteiro",
+        tab_finance: "💴 Equilíbrio",
+        tab_gear: "🎒 Equipamentos",
+        tab_export: "📤 Exportar",
+        sec_schedule_title: "Roteiro Minuto a Minuto e Cronômetro ao Vivo",
+        btn_add_cue: "+ Adicionar Bloco",
+        lbl_end_estimate: "Término Prev.:",
+        lbl_delay_status: "Atraso:",
+        btn_reset_checks: "🔄 Limpar Checks",
+        sec_finance_title: "Patrocínios e Calculadora de Ponto de Equilíbrio",
+        btn_copy_finance: "📊 Copiar Resumo",
+        lbl_currency: "Moeda:",
+        lbl_fixed_cost: "Custos Fixos Totais",
+        lbl_sponsor_income: "Patrocínios e Apoios",
+        lbl_target_profit: "Lucro Alvo (Cálculo Inverso)",
+        lbl_fee_rate: "Taxa da Plataforma / Pagamento (%)",
+        lbl_ticket_tiers: "Lotes de Ingressos (Até 3: Preço × Qtd)",
+        lbl_unit_price: "Preço",
+        lbl_headcount: "Público",
+        kpi_net_revenue: "Receita Líquida (Após Taxas + Patroc.)",
+        kpi_net_profit: "Lucro Líquido Projetado",
+        kpi_breakeven_pax: "Ingressos Pagos para Equilíbrio",
+        kpi_needed_sponsor: "Patrocínio Extra para Empatar",
+        kpi_target_extra_pax: "Ingressos Extras para Lucro Alvo",
+        lbl_finance_bar: "Cobertura de Custos Fixos (Receita ÷ Custo)",
+        msg_calc_na: "N/D (Sem lote pago)",
+        disclaimer_result: "[Aviso] Cálculos financeiros são estimativas. O desenvolvedor não garante exatidão nem lucro.",
+        sec_gear_title: "Checklist de Equipamentos e Produção",
+        btn_reset_gear: "🔄 Desmarcar Tudo (Desmontagem)",
+        btn_add_gear: "+ Adicionar Item",
+        lbl_gear_progress: "Progresso dos Equipamentos",
+        cat_all: "Todos",
+        cat_prep: "Pré-Evento",
+        cat_onsite: "No Local",
+        cat_strike: "Desmontagem",
+        sec_export_title: "Copiar Cue Sheet e Lista (Completo / Por Equipe)",
+        lbl_staff_filter: "Filtrar por Responsável",
+        opt_all_staff: "Versão Completa",
+        btn_copy_cuesheet: "📋 Copiar Texto",
+        btn_print_cue: "🖨 Imprimir / PDF",
+        btn_share_staff: "🔗 Convidar Equipe",
+        seo_h2: "Guia: Cronômetro de Palco Offline e Roteiro Técnico",
+        seo_p1: "ThirdDoor Producer v2 funciona 100% offline em eventos sem sinal de internet.",
+        guide_c1_t: "1. Ajuste em Cascata e Funções",
+        guide_c1_d: "Botões +5m/-5m recalculam automaticamente os horários seguintes.",
+        guide_c2_t: "2. Teleprompter Seguro",
+        guide_c2_d: "Wake Lock, vibração, avisos piscantes e bloqueio por toque longo.",
+        guide_c3_t: "3. Equilíbrio e Lucro Alvo",
+        guide_c3_d: "Suporta moedas globais, 3 lotes de ingressos e taxas.",
+        guide_c4_t: "4. Zero Servidor e Backup JSON",
+        guide_c4_d: "Salvo no navegador com exportação JSON e impressão A4.",
+        faq_heading: "Perguntas Frequentes (FAQ)",
+        seo_q1: "Q. E se uma palestra atrasar 10 minutos?",
+        seo_a1: "Clique em +5m, +10m ou -5m para ajustar automaticamente os blocos seguintes.",
+        seo_q2: "Q. Suporta diferentes moedas e lotes?",
+        seo_a2: "Sim, escolha ¥, $, €, £, ₩ e até 3 lotes com taxas.",
+        seo_q3: "Q. Dá erro em evento gratuito (preço 0)?",
+        seo_a3: "Não, exibe 'N/D (Sem lote pago)' com segurança.",
+        seo_q4: "Q. Como evitar toques acidentais?",
+        seo_a4: "Use o bloqueio de tela (segure 1 segundo para desbloquear).",
+        seo_q5: "Q. Posso reaproveitar o checklist na desmontagem?",
+        seo_a5: "Sim, use 'Desmarcar Tudo (Desmontagem)'.",
+        seo_q6: "Q. Como passar o roteiro do PC para o celular?",
+        seo_a6: "Exporte em JSON no PC e importe no celular.",
+        link_privacy: "Política de Privacidade",
+        disclaimer_footer: "[Termos] O app é fornecido sem garantias de precisão ou sucesso do evento.",
+        prompter_running: "NO PALCO / CONTAGEM",
+        ph_urgent_msg: "Aviso urgente (ex. Microfone mais perto)",
+        btn_msg_show: "⚡ Piscar",
+        btn_msg_clear: "Limpar",
+        btn_vibe_on: "📳 Vibrar: ON",
+        btn_vibe_off: "🔕 Vibrar: OFF",
+        btn_pause_resume: "⏯ Pausar / Retomar",
+        btn_close_prompter: "✖ Sair",
+        btn_lock_screen: "🔒 Bloquear",
+        btn_unlock_hold: "🔓 Segure 1s",
+        modal_terms_title: "Termos e Isenção Legal",
+        modal_terms_body: "Execução 100% local (LocalStorage) sem servidores externos e sem garantias sobre resultados.",
+        btn_close_modal: "Fechar",
+        lbl_start: "Início",
+        lbl_dur: "Min",
+        lbl_prog: "Programa",
+        lbl_staff: "Função/Equipe",
+        lbl_memo: "Nota Cue",
+        btn_prompter: "📺 Cronômetro",
+        btn_done: "✔ Feito",
+        tag_own: "Próprio",
+        tag_venue: "Local",
+        tag_rental: "Aluguel",
+        toast_saved: "Evento salvo",
+        toast_cloned: "Evento clonado",
+        toast_copied: "Roteiro copiado",
+        toast_finance_copied: "Resumo copiado",
+        toast_shared: "Link copiado",
+        toast_json_exported: "JSON salvo",
+        toast_json_imported: "JSON restaurado",
+        toast_json_invalid: "Arquivo inválido",
+        toast_gear_reset: "Checklist limpo",
+        share_text: "Conheça o ThirdDoor Producer v2 — cronômetro de palco e orçamento 100% offline!"
+      }
+,
+      fr: {
+        meta_title: "ThirdDoor Producer | Minuteur de Scène Hors Ligne & Calculateur de Seuil de Rentabilité",
+        meta_desc: "Minuteur de scène hors ligne pour conférenciers, conducteur technique (cue sheet), liste de matériel et budget.",
+        notice_text: "Cet outil fonctionne 100% localement dans votre navigateur (LocalStorage). Estimations indicatives uniquement.",
+        link_terms: "Conditions et Mentions",
+        h1_title: "ThirdDoor Producer | Minuteur de Scène Hors Ligne & Budget",
+        app_subtitle: "ThirdDoor Producer v2 — Conducteur Hors Ligne & Seuil de Rentabilité",
+        lang_auto: "🌐 AUTO",
+        btn_dark_mode: "🌙 Mode Scène",
+        btn_light_mode: "☀️ Mode Clair",
+        btn_share_app: "🔗 Partager",
+        lbl_select_event: "Événements Enregistrés",
+        lbl_event_name: "Nom de l'Événement et Date",
+        ph_event_name: "ex. Séminaire #5 2026/12/20",
+        btn_new_event: "+ Nouveau",
+        btn_clone_event: "📋 Dupliquer",
+        btn_save_event: "💾 Enregistrer",
+        btn_delete_event: "🗑 Supprimer",
+        btn_json_export: "⬇ Exporter JSON",
+        btn_json_import: "⬆ Importer JSON",
+        tab_schedule: "⏱ Conducteur",
+        tab_finance: "💴 Rentabilité",
+        tab_gear: "🎒 Matériel",
+        tab_export: "📤 Exporter",
+        sec_schedule_title: "Conducteur Minute par Minute & Chronomètre en Direct",
+        btn_add_cue: "+ Ajouter Séquence",
+        lbl_end_estimate: "Fin Prévue :",
+        lbl_delay_status: "Décalage :",
+        btn_reset_checks: "🔄 Réinitialiser",
+        sec_finance_title: "Sponsors & Calculateur de Seuil de Rentabilité",
+        btn_copy_finance: "📊 Copier Résumé",
+        lbl_currency: "Devise :",
+        lbl_fixed_cost: "Coûts Fixes Totaux",
+        lbl_sponsor_income: "Sponsors et Subventions",
+        lbl_target_profit: "Bénéfice Cible (Calcul Inversé)",
+        lbl_fee_rate: "Frais de Billetterie / Paiement (%)",
+        lbl_ticket_tiers: "Tarifs (Max 3 : Prix × Participants)",
+        lbl_unit_price: "Prix",
+        lbl_headcount: "Pers.",
+        kpi_net_revenue: "Revenu Net (Après Frais + Sponsors)",
+        kpi_net_profit: "Bénéfice Net Projeté",
+        kpi_breakeven_pax: "Billets Payants pour l'Équilibre",
+        kpi_needed_sponsor: "Sponsor Supplémentaire Requis",
+        kpi_target_extra_pax: "Billets Extra pour Bénéfice Cible",
+        lbl_finance_bar: "Couverture des Coûts Fixes (Revenu ÷ Coût)",
+        msg_calc_na: "N/D (Aucun tarif payant)",
+        disclaimer_result: "[Avertissement] Les calculs sont estimatifs. Aucune garantie d'exactitude ou de rentabilité.",
+        sec_gear_title: "Liste de Matériel & Production",
+        btn_reset_gear: "🔄 Tout Décocher (Démontage)",
+        btn_add_gear: "+ Ajouter",
+        lbl_gear_progress: "Progression Matériel",
+        cat_all: "Tout",
+        cat_prep: "Préparation",
+        cat_onsite: "Sur Place",
+        cat_strike: "Démontage",
+        sec_export_title: "Copier le Conducteur & Matériel (Complet / Par Rôle)",
+        lbl_staff_filter: "Filtrer par Rôle",
+        opt_all_staff: "Version Complète",
+        btn_copy_cuesheet: "📋 Copier Texte",
+        btn_print_cue: "🖨 Imprimer / PDF",
+        btn_share_staff: "🔗 Inviter Équipe",
+        seo_h2: "Guide : Minuteur de Scène Hors Ligne & Conducteur Technique",
+        seo_p1: "ThirdDoor Producer v2 fonctionne 100% hors ligne même sans réseau en sous-sol.",
+        guide_c1_t: "1. Décalage en Cascade & Rôles",
+        guide_c1_d: "Boutons +5m/-5m pour recalculer automatiquement la suite avec badges de couleur.",
+        guide_c2_t: "2. Prompteur Sécurisé",
+        guide_c2_d: "Wake Lock, vibrations, messages urgents clignotants et verrouillage par appui long.",
+        guide_c3_t: "3. Seuil & Bénéfice Cible",
+        guide_c3_d: "Multi-devises, 3 niveaux de billets et taux de commission.",
+        guide_c4_t: "4. Sans Serveur & Sauvegarde JSON",
+        guide_c4_d: "Sauvegarde locale, transfert JSON et impression A4.",
+        faq_heading: "Questions Fréquentes (FAQ)",
+        seo_q1: "Q. Que faire si une session a 10 minutes de retard ?",
+        seo_a1: "Appuyez sur +5m, +10m ou -5m pour décaler automatiquement la suite.",
+        seo_q2: "Q. Prend-il en charge plusieurs devises ?",
+        seo_a2: "Oui : ¥, $, €, £, ₩, jusqu'à 3 tarifs et frais de paiement.",
+        seo_q3: "Q. Y a-t-il une erreur pour un événement gratuit ?",
+        seo_a3: "Non, affiche 'N/D (Aucun tarif payant)'.",
+        seo_q4: "Q. Comment éviter les appuis accidentels ?",
+        seo_a4: "Activez le verrouillage d'écran (appui long 1s pour déverrouiller).",
+        seo_q5: "Q. Puis-je réutiliser la liste pour le démontage ?",
+        seo_a5: "Oui, via 'Tout Décocher (Démontage)'.",
+        seo_q6: "Q. Comment transférer du PC vers le mobile ?",
+        seo_a6: "Utilisez 'Exporter JSON' et 'Importer JSON'.",
+        link_privacy: "Politique de Confidentialité",
+        disclaimer_footer: "[Conditions] Fourni tel quel sans garantie d'exactitude ni de succès.",
+        prompter_running: "EN SCÈNE / DÉCOMPTE",
+        ph_urgent_msg: "Message urgent (ex. Micro plus près)",
+        btn_msg_show: "⚡ Clignoter",
+        btn_msg_clear: "Effacer",
+        btn_vibe_on: "📳 Vibreur : ON",
+        btn_vibe_off: "🔕 Vibreur : OFF",
+        btn_pause_resume: "⏯ Pause / Reprise",
+        btn_close_prompter: "✖ Quitter",
+        btn_lock_screen: "🔒 Verrouiller",
+        btn_unlock_hold: "🔓 Maintenir 1s",
+        modal_terms_title: "Conditions et Mentions Légales",
+        modal_terms_body: "Fonctionne 100% en LocalStorage sans serveur externe et sans garantie.",
+        btn_close_modal: "Fermer",
+        lbl_start: "Début",
+        lbl_dur: "Min",
+        lbl_prog: "Séquence",
+        lbl_staff: "Rôle/Équipe",
+        lbl_memo: "Note Cue",
+        btn_prompter: "📺 Prompteur",
+        btn_done: "✔ Fait",
+        tag_own: "Perso",
+        tag_venue: "Salle",
+        tag_rental: "Location",
+        toast_saved: "Événement enregistré",
+        toast_cloned: "Événement dupliqué",
+        toast_copied: "Conducteur copié",
+        toast_finance_copied: "Résumé copié",
+        toast_shared: "Lien copié",
+        toast_json_exported: "JSON exporté",
+        toast_json_imported: "JSON restauré",
+        toast_json_invalid: "Fichier invalide",
+        toast_gear_reset: "Liste réinitialisée",
+        share_text: "Découvrez ThirdDoor Producer v2 — minuteur de scène et budget événementiel 100% hors ligne !"
+      },
+      de: {
+        meta_title: "ThirdDoor Producer | Offline Bühnen-Timer & Event Break-Even Rechner",
+        meta_desc: "Offline Countdown-Timer für Redner, Regieplan (Cue Sheet), Technik-Checkliste und Budgetrechner.",
+        notice_text: "Dieses Tool läuft 100% lokal im Browser (LocalStorage). Alle Ergebnisse sind Schätzwerte.",
+        link_terms: "AGB & Haftungsausschluss",
+        h1_title: "ThirdDoor Producer | Offline Bühnen-Timer & Event-Rechner",
+        app_subtitle: "ThirdDoor Producer v2 — Offline Regieplan & Break-Even Tool",
+        lang_auto: "🌐 AUTO",
+        btn_dark_mode: "🌙 Bühnen-Dunkel",
+        btn_light_mode: "☀️ Hellmodus",
+        btn_share_app: "🔗 Teilen",
+        lbl_select_event: "Gespeicherte Events",
+        lbl_event_name: "Eventname & Datum",
+        ph_event_name: "z.B. Seminar #5 2026/12/20",
+        btn_new_event: "+ Neu",
+        btn_clone_event: "📋 Duplizieren",
+        btn_save_event: "💾 Speichern",
+        btn_delete_event: "🗑 Löschen",
+        btn_json_export: "⬇ JSON Export",
+        btn_json_import: "⬆ JSON Import",
+        tab_schedule: "⏱ Ablaufplan",
+        tab_finance: "💴 Break-Even",
+        tab_gear: "🎒 Technik",
+        tab_export: "📤 Export",
+        sec_schedule_title: "Minutengenauer Ablaufplan & Live-Timekeeper",
+        btn_add_cue: "+ Punkt hinzufügen",
+        lbl_end_estimate: "Gepl. Ende:",
+        lbl_delay_status: "Versatz:",
+        btn_reset_checks: "🔄 Haken zurücksetzen",
+        sec_finance_title: "Sponsoren & Break-Even Budgetrechner",
+        btn_copy_finance: "📊 Übersicht kopieren",
+        lbl_currency: "Währung:",
+        lbl_fixed_cost: "Gesamte Fixkosten",
+        lbl_sponsor_income: "Sponsoring & Zuschüsse",
+        lbl_target_profit: "Zielgewinn (Rückwärtsrechnung)",
+        lbl_fee_rate: "Ticket- / Zahlungsgebühr (%)",
+        lbl_ticket_tiers: "Ticketkategorien (Max. 3: Preis × Anzahl)",
+        lbl_unit_price: "Preis",
+        lbl_headcount: "Pers.",
+        kpi_net_revenue: "Nettoerlös (nach Gebühren + Sponsor)",
+        kpi_net_profit: "Erwarteter Reingewinn",
+        kpi_breakeven_pax: "Bezahlte Tickets bis Break-Even",
+        kpi_needed_sponsor: "Zusätzliches Sponsoring nötig",
+        kpi_target_extra_pax: "Zusätzliche Tickets für Zielgewinn",
+        lbl_finance_bar: "Fixkostendeckung (Erlös ÷ Fixkosten)",
+        msg_calc_na: "N/V (Kein bezahltes Ticket)",
+        disclaimer_result: "[Hinweis] Berechnungen sind Richtwerte ohne Gewähr auf Richtigkeit oder Gewinn.",
+        sec_gear_title: "Technik- & Produktions-Checkliste",
+        btn_reset_gear: "🔄 Alle abwählen (Abbau)",
+        btn_add_gear: "+ Eintrag",
+        lbl_gear_progress: "Checklisten-Fortschritt",
+        cat_all: "Alle",
+        cat_prep: "Vorbereitung",
+        cat_onsite: "Vor Ort",
+        cat_strike: "Abbau",
+        sec_export_title: "Cue Sheet & Technikliste kopieren (Gesamt / Nach Rolle)",
+        lbl_staff_filter: "Nach Rolle filtern",
+        opt_all_staff: "Vollversion",
+        btn_copy_cuesheet: "📋 Text kopieren",
+        btn_print_cue: "🖨 Drucken / PDF",
+        btn_share_staff: "🔗 Crew einladen",
+        seo_h2: "Leitfaden: Offline Bühnen-Timer & Regieplan",
+        seo_p1: "ThirdDoor Producer v2 läuft 100% offline auch in Kellern oder Hallen ohne Empfang.",
+        guide_c1_t: "1. Kaskaden-Verschiebung & Rollen",
+        guide_c1_d: "+5m/-5m verschiebt alle Folgepunkte automatisch mit farbigen Rollen-Badges.",
+        guide_c2_t: "2. Sicherer Prompter",
+        guide_c2_d: "Mit Wake Lock, Vibration, blinkender Eilnachricht und 1-Sekunden-Sperre.",
+        guide_c3_t: "3. Break-Even & Zielgewinn",
+        guide_c3_d: "Mehrere Währungen, 3 Ticketstufen und Gebührenberechnung.",
+        guide_c4_t: "4. Ohne Server & JSON-Backup",
+        guide_c4_d: "Lokal im Browser gespeichert, JSON-Transfer und A4-Druck.",
+        faq_heading: "Häufige Fragen (FAQ)",
+        seo_q1: "Q. Was tun bei 10 Minuten Verspätung?",
+        seo_a1: "Tippen Sie auf +5m, +10m oder -5m zur automatischen Neuberechnung.",
+        seo_q2: "Q. Werden verschiedene Währungen unterstützt?",
+        seo_a2: "Ja: ¥, $, €, £, ₩, bis zu 3 Stufen und Gebührensatz.",
+        seo_q3: "Q. Gibt es einen Fehler bei kostenlosen Events?",
+        seo_a3: "Nein, es wird sicher 'N/V (Kein bezahltes Ticket)' angezeigt.",
+        seo_q4: "Q. Wie vermeide ich Fehlbedienungen?",
+        seo_a4: "Bildschirmsperre aktivieren (1 Sekunde gedrückt halten zum Entsperren).",
+        seo_q5: "Q. Kann ich die Liste beim Abbau wiederverwenden?",
+        seo_a5: "Ja, mit 'Alle abwählen (Abbau)'.",
+        seo_q6: "Q. Wie übertrage ich den Plan vom PC aufs Handy?",
+        seo_a6: "Über 'JSON Export' und 'JSON Import' ohne Server.",
+        link_privacy: "Datenschutz",
+        disclaimer_footer: "[AGB] Ohne Gewähr auf Genauigkeit oder Veranstaltungserfolg.",
+        prompter_running: "AUF DER BÜHNE / COUNTDOWN",
+        ph_urgent_msg: "Eilnachricht (z.B. Näher ans Mikro)",
+        btn_msg_show: "⚡ Blinken",
+        btn_msg_clear: "Löschen",
+        btn_vibe_on: "📳 Vibration: AN",
+        btn_vibe_off: "🔕 Vibration: AUS",
+        btn_pause_resume: "⏯ Pause / Weiter",
+        btn_close_prompter: "✖ Beenden",
+        btn_lock_screen: "🔒 Sperren",
+        btn_unlock_hold: "🔓 1s halten",
+        modal_terms_title: "AGB & Haftungsausschluss",
+        modal_terms_body: "Läuft 100% lokal (LocalStorage) ohne externe Server und ohne Gewähr.",
+        btn_close_modal: "Schließen",
+        lbl_start: "Start",
+        lbl_dur: "Min",
+        lbl_prog: "Programmpunkt",
+        lbl_staff: "Rolle/Crew",
+        lbl_memo: "Cue-Notiz",
+        btn_prompter: "📺 Prompter",
+        btn_done: "✔ Fertig",
+        tag_own: "Eigen",
+        tag_venue: "Location",
+        tag_rental: "Miete",
+        toast_saved: "Event gespeichert",
+        toast_cloned: "Event dupliziert",
+        toast_copied: "Cue Sheet kopiert",
+        toast_finance_copied: "Übersicht kopiert",
+        toast_shared: "Link kopiert",
+        toast_json_exported: "JSON gespeichert",
+        toast_json_imported: "JSON wiederhergestellt",
+        toast_json_invalid: "Ungültige Datei",
+        toast_gear_reset: "Haken entfernt",
+        share_text: "ThirdDoor Producer v2 — 100% offline Bühnen-Timer & Event-Rechner!"
+      }
+    };
+
+    const STORAGE_KEY = "thirddoor_producer_v2_data";
+    const LANG_KEY = "thirddoor_producer_lang";
+    const THEME_KEY = "thirddoor_producer_theme";
+
+    let currentLang = "ja";
+    let state = { activeProjectId: null, projects: [] };
+
+    let prompterInterval = null;
+    let prompterRemainingSec = 0;
+    let prompterPaused = false;
+    let prompterCueId = null;
+    let prompterVibeEnabled = true;
+    let prompterLocked = false;
+    let wakeLockSentinel = null;
+    let alerted3Min = false;
+    let alerted1Min = false;
+    let alerted0Min = false;
+    let unlockHoldTimer = null;
+
+    function uid(prefix = "id") {
+      return prefix + "_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseTimeToMin(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return 600;
+      const [h, m] = hhmm.split(":").map(Number);
+      if (isNaN(h) || isNaN(m)) return 600;
+      return h * 60 + m;
+    }
+
+    function formatMinToTime(totalMin) {
+      const wrapped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      const h = String(Math.floor(wrapped / 60)).padStart(2, "0");
+      const m = String(wrapped % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function getRoleBadgeClass(staff) {
+      const s = (staff || "").toLowerCase();
+      if (s.includes("pa") || s.includes("音") || s.includes("audio") || s.includes("sound")) return "role-pa";
+      if (s.includes("照") || s.includes("light")) return "role-light";
+      if (s.includes("映") || s.includes("video") || s.includes("cam") || s.includes("slide")) return "role-video";
+      if (s.includes("司会") || s.includes("mc") || s.includes("host")) return "role-mc";
+      if (s.includes("舞") || s.includes("stage") || s.includes("進行")) return "role-stage";
+      return "role-other";
+    }
+
+    function t(key) {
+      return (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || translations.ja[key] || key;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function detectAutoLang() {
+      const nav = (navigator.language || "en").toLowerCase();
+      const prefix = nav.slice(0, 2);
+      if (["ja", "en", "zh", "ko", "es", "pt", "fr", "de"].includes(prefix)) return prefix;
+      return "en";
+    }
+
+    function applyLanguage(langSetting) {
+      currentLang = langSetting === "auto" ? detectAutoLang() : langSetting;
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = "ltr";
+      document.title = t("meta_title");
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", t("meta_desc"));
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "btn_dark_mode") {
+          el.textContent = document.body.classList.contains("dark-mode") ? t("btn_light_mode") : t("btn_dark_mode");
+        } else if (key === "btn_vibe_on") {
+          el.textContent = prompterVibeEnabled ? t("btn_vibe_on") : t("btn_vibe_off");
+        } else if (key === "btn_lock_screen") {
+          el.textContent = prompterLocked ? t("btn_unlock_hold") : t("btn_lock_screen");
+        } else {
+          el.textContent = t(key);
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+
+      renderAll();
+    }
+
+    function createDefaultProject(name = "サンプル：地域ビジネスセミナー 2026") {
+      return {
+        id: uid("proj"),
+        name,
+        baseOffsetMin: 0,
+        cues: [
+          { id: uid("cue"), start: "13:00", dur: 15, title: "開場・受付開始", staff: "PA・司会", memo: "BGM音量30% / マイクチェック完了", done: false },
+          { id: uid("cue"), start: "13:15", dur: 10, title: "オープニング・開会挨拶", staff: "司会/MC", memo: "センタースタンドマイクON", done: false },
+          { id: uid("cue"), start: "13:25", dur: 40, title: "基調講演（メイン登壇）", staff: "照明・映像", memo: "スライド投影 / 残り5分合図", done: false },
+          { id: uid("cue"), start: "14:05", dur: 15, title: "休憩・名刺交換", staff: "PA", memo: "BGMフェードイン / 会場照明全灯", done: false },
+          { id: uid("cue"), start: "14:20", dur: 25, title: "パネルディスカッション＆閉会", staff: "舞台進行", memo: "ワイヤレスマイク3本使用", done: false }
+        ],
+        finance: {
+          currency: "¥",
+          fixedCost: 50000,
+          sponsorIncome: 20000,
+          targetProfit: 30000,
+          feeRate: 5.0,
+          tiers: [
+            { name: "一般チケット", price: 3000, count: 15 },
+            { name: "早割チケット", price: 2000, count: 10 },
+            { name: "VIP / 無料招待枠", price: 0, count: 5 }
+          ]
+        },
+        gear: [
+          { id: uid("gear"), name: "ワイヤレスマイク（電池予備含む）", qty: 3, tag: "venue", cat: "onsite", done: false },
+          { id: uid("gear"), name: "HDMIケーブル（10m）＆変換アダプタ", qty: 2, tag: "own", cat: "prep", done: false },
+          { id: uid("gear"), name: "養生テープ・パーマセルテープ", qty: 2, tag: "own", cat: "onsite", done: false },
+          { id: uid("gear"), name: "登壇者用タイマー端末（充電100%）", qty: 1, tag: "own", cat: "prep", done: false },
+          { id: uid("gear"), name: "レンタル照明・原状回復確認", qty: 1, tag: "rental", cat: "strike", done: false }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+            state = parsed;
+            if (!state.projects.some((p) => p.id === state.activeProjectId)) {
+              state.activeProjectId = state.projects[0].id;
+            }
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Storage load failed:", e);
+      }
+      const def = createDefaultProject();
+      state = { activeProjectId: def.id, projects: [def] };
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+    }
+
+    function getActiveProject() {
+      return state.projects.find((p) => p.id === state.activeProjectId) || state.projects[0];
+    }
+
+    function renderProjectBar() {
+      const sel = document.getElementById("projectSelect");
+      const active = getActiveProject();
+      sel.innerHTML = "";
+      state.projects.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name;
+        if (p.id === active.id) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById("eventNameInput").value = active.name;
+    }
+
+    function renderSchedule() {
+      const proj = getActiveProject();
+      const container = document.getElementById("cueListContainer");
+      container.innerHTML = "";
+
+      let lastEndMin = 0;
+      proj.cues.forEach((cue, idx) => {
+        const startMin = parseTimeToMin(cue.start);
+        const endMin = startMin + (Number(cue.dur) || 0);
+        if (endMin > lastEndMin) lastEndMin = endMin;
+
+        const div = document.createElement("div");
+        div.className = "cue-item" + (cue.done ? " done" : "") + (prompterCueId === cue.id ? " running" : "");
+        const badgeCls = getRoleBadgeClass(cue.staff);
+
+        div.innerHTML = `
+          <div class="cue-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="cue-time-pill">${escapeHtml(cue.start)} → ${formatMinToTime(endMin)}</span>
+              <span class="role-badge ${badgeCls}">${escapeHtml(cue.staff || "CREW")}</span>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-act="shift" data-idx="${idx}" data-delta="-5">-5m</button>
+              <button type="button" class="btn btn-sm btn-warn" data-act="shift" data-idx="${idx}" data-delta="5">+5m</button>
+              <button type="button" class="btn btn-sm btn-warn" data-act="shift" data-idx="${idx}" data-delta="10">+10m</button>
+            </div>
+          </div>
+          <div class="cue-inputs">
+            <div>
+              <label class="field-label">${t("lbl_start")}</label>
+              <input type="time" data-field="start" data-idx="${idx}" value="${escapeHtml(cue.start)}">
+            </div>
+            <div>
+              <label class="field-label">${t("lbl_dur")}</label>
+              <input type="number" min="1" step="1" data-field="dur" data-idx="${idx}" value="${escapeHtml(cue.dur)}">
+            </div>
+            <div>
+              <label class="field-label">${t("lbl_prog")}</label>
+              <input type="text" data-field="title" data-idx="${idx}" value="${escapeHtml(cue.title)}">
+            </div>
+            <div>
+              <label class="field-label">${t("lbl_staff")}</label>
+              <input type="text" data-field="staff" data-idx="${idx}" value="${escapeHtml(cue.staff)}">
+            </div>
+            <div>
+              <label class="field-label">${t("lbl_memo")}</label>
+              <input type="text" data-field="memo" data-idx="${idx}" value="${escapeHtml(cue.memo)}">
+            </div>
+          </div>
+          <div class="cue-actions">
+            <button type="button" class="btn btn-sm btn-primary" data-act="prompter" data-idx="${idx}">${t("btn_prompter")}</button>
+            <button type="button" class="btn btn-sm ${cue.done ? "btn-accent" : ""}" data-act="toggle-done" data-idx="${idx}">${t("btn_done")}</button>
+            <button type="button" class="btn btn-sm" data-act="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>▲</button>
+            <button type="button" class="btn btn-sm" data-act="down" data-idx="${idx}" ${idx === proj.cues.length - 1 ? "disabled" : ""}>▼</button>
+            <button type="button" class="btn btn-sm btn-danger" data-act="del" data-idx="${idx}">🗑</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById("totalEndTime").textContent = proj.cues.length ? formatMinToTime(lastEndMin) : "--:--";
+      const badge = document.getElementById("delayBadge");
+      const off = proj.baseOffsetMin || 0;
+      badge.textContent = `${off > 0 ? "+" : ""}${off} min`;
+      badge.className = "badge " + (off > 0 ? "badge-danger" : off < 0 ? "badge-ok" : "badge-warn");
+
+      container.querySelectorAll("input[data-field]").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          proj.cues[idx][field] = field === "dur" ? Math.max(1, Number(e.target.value) || 1) : e.target.value;
+          saveState();
+          renderSchedule();
+          renderExport();
+        });
+      });
+
+      container.querySelectorAll("button[data-act]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const idx = Number(e.currentTarget.dataset.idx);
+          const act = e.currentTarget.dataset.act;
+          if (act === "shift") {
+            const delta = Number(e.currentTarget.dataset.delta);
+            for (let i = idx; i < proj.cues.length; i++) {
+              proj.cues[i].start = formatMinToTime(parseTimeToMin(proj.cues[i].start) + delta);
+            }
+            proj.baseOffsetMin = (proj.baseOffsetMin || 0) + delta;
+          } else if (act === "toggle-done") {
+            proj.cues[idx].done = !proj.cues[idx].done;
+          } else if (act === "up" && idx > 0) {
+            [proj.cues[idx - 1], proj.cues[idx]] = [proj.cues[idx], proj.cues[idx - 1]];
+          } else if (act === "down" && idx < proj.cues.length - 1) {
+            [proj.cues[idx + 1], proj.cues[idx]] = [proj.cues[idx], proj.cues[idx + 1]];
+          } else if (act === "del") {
+            proj.cues.splice(idx, 1);
+          } else if (act === "prompter") {
+            openPrompter(proj.cues[idx]);
+            return;
+          }
+          saveState();
+          renderSchedule();
+          renderExport();
+        });
+      });
+    }
+
+    function renderFinanceInputs() {
+      const f = getActiveProject().finance;
+      document.getElementById("currencyInput").value = f.currency || "¥";
+      document.getElementById("fixedCostInput").value = f.fixedCost;
+      document.getElementById("sponsorIncomeInput").value = f.sponsorIncome;
+      document.getElementById("targetProfitInput").value = f.targetProfit ?? 0;
+      document.getElementById("feeRateInput").value = f.feeRate;
+      f.tiers.forEach((tier, i) => {
+        const n = i + 1;
+        document.getElementById(`t${n}Name`).value = tier.name;
+        document.getElementById(`t${n}Price`).value = tier.price;
+        document.getElementById(`t${n}Count`).value = tier.count;
+      });
+      calculateFinance();
+    }
+
+    function formatMoney(val, curr) {
+      const num = Math.round((Number(val) || 0) * 100) / 100;
+      return `${curr}${num.toLocaleString()}`;
+    }
+
+    function calculateFinance() {
+      const f = getActiveProject().finance;
+      const curr = f.currency || "¥";
+      const fixed = Math.max(0, Number(f.fixedCost) || 0);
+      const sponsor = Math.max(0, Number(f.sponsorIncome) || 0);
+      const targetProfit = Math.max(0, Number(f.targetProfit) || 0);
+      const feeRate = Math.min(99, Math.max(0, Number(f.feeRate) || 0));
+      const netFactor = 1 - feeRate / 100;
+
+      let grossTickets = 0;
+      let paidTierMinNetPrice = Infinity;
+      f.tiers.forEach((tier) => {
+        const p = Math.max(0, Number(tier.price) || 0);
+        const c = Math.max(0, Number(tier.count) || 0);
+        grossTickets += p * c;
+        if (p > 0 && p * netFactor < paidTierMinNetPrice) {
+          paidTierMinNetPrice = p * netFactor;
+        }
+      });
+
+      const netTicketRev = grossTickets * netFactor;
+      const totalNetRev = netTicketRev + sponsor;
+      const netProfit = totalNetRev - fixed;
+
+      const deficit = Math.max(0, fixed - totalNetRev);
+      const extraNeededForTarget = Math.max(0, (fixed + targetProfit) - totalNetRev);
+
+      let breakevenPaxText = "0";
+      if (deficit > 0) {
+        breakevenPaxText = paidTierMinNetPrice < Infinity && paidTierMinNetPrice > 0
+          ? String(Math.ceil(deficit / paidTierMinNetPrice))
+          : t("msg_calc_na");
+      }
+
+      let targetExtraPaxText = "0";
+      if (extraNeededForTarget > 0) {
+        targetExtraPaxText = paidTierMinNetPrice < Infinity && paidTierMinNetPrice > 0
+          ? String(Math.ceil(extraNeededForTarget / paidTierMinNetPrice))
+          : t("msg_calc_na");
+      }
+
+      document.getElementById("kpiNetRevenue").textContent = formatMoney(totalNetRev, curr);
+      const profitEl = document.getElementById("kpiNetProfit");
+      profitEl.textContent = formatMoney(netProfit, curr);
+      profitEl.style.color = netProfit >= 0 ? "var(--ok)" : "var(--danger)";
+      document.getElementById("kpiBreakevenPax").textContent = breakevenPaxText;
+      document.getElementById("kpiNeededSponsor").textContent = formatMoney(deficit, curr);
+      document.getElementById("kpiTargetExtraPax").textContent = targetExtraPaxText;
+
+      const ratio = fixed > 0 ? Math.round((totalNetRev / fixed) * 100) : (totalNetRev > 0 ? 100 : 0);
+      document.getElementById("financeRatioText").textContent = `${ratio}%`;
+      const bar = document.getElementById("financeProgressBar");
+      bar.style.width = `${Math.min(100, Math.max(0, ratio))}%`;
+      bar.className = "progress-fill " + (ratio >= 100 ? "ok" : "danger");
+    }
+
+    function bindFinanceInputs() {
+      const sync = () => {
+        const proj = getActiveProject();
+        const f = proj.finance;
+        f.currency = document.getElementById("currencyInput").value.trim() || "¥";
+        f.fixedCost = Number(document.getElementById("fixedCostInput").value) || 0;
+        f.sponsorIncome = Number(document.getElementById("sponsorIncomeInput").value) || 0;
+        f.targetProfit = Number(document.getElementById("targetProfitInput").value) || 0;
+        f.feeRate = Number(document.getElementById("feeRateInput").value) || 0;
+        for (let i = 0; i < 3; i++) {
+          const n = i + 1;
+          f.tiers[i].name = document.getElementById(`t${n}Name`).value;
+          f.tiers[i].price = Number(document.getElementById(`t${n}Price`).value) || 0;
+          f.tiers[i].count = Number(document.getElementById(`t${n}Count`).value) || 0;
+        }
+        saveState();
+        calculateFinance();
+      };
+      ["currencyInput", "fixedCostInput", "sponsorIncomeInput", "targetProfitInput", "feeRateInput",
+       "t1Name", "t1Price", "t1Count", "t2Name", "t2Price", "t2Count", "t3Name", "t3Price", "t3Count"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", sync);
+      });
+      document.querySelectorAll(".currency-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("currencyInput").value = btn.dataset.curr;
+          sync();
+        });
+      });
+    }
+
+    function renderGear() {
+      const proj = getActiveProject();
+      const filter = document.getElementById("gearCatFilter").value;
+      const container = document.getElementById("gearListContainer");
+      container.innerHTML = "";
+
+      const total = proj.gear.length;
+      const doneCount = proj.gear.filter((g) => g.done).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("gearProgressText").textContent = `${doneCount} / ${total} (${pct}%)`;
+      document.getElementById("gearProgressBar").style.width = `${pct}%`;
+
+      proj.gear.forEach((item, idx) => {
+        if (filter !== "all" && item.cat !== filter) return;
+        const row = document.createElement("div");
+        row.className = "gear-row";
+        row.innerHTML = `
+          <input type="checkbox" style="width:20px;height:20px;" data-gact="toggle" data-idx="${idx}" ${item.done ? "checked" : ""}>
+          <input type="text" data-gfield="name" data-idx="${idx}" value="${escapeHtml(item.name)}" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}">
+          <input type="number" class="gear-qty" min="1" data-gfield="qty" data-idx="${idx}" value="${escapeHtml(item.qty)}">
+          <select class="gear-tag" data-gfield="tag" data-idx="${idx}">
+            <option value="own" ${item.tag === "own" ? "selected" : ""}>${t("tag_own")}</option>
+            <option value="venue" ${item.tag === "venue" ? "selected" : ""}>${t("tag_venue")}</option>
+            <option value="rental" ${item.tag === "rental" ? "selected" : ""}>${t("tag_rental")}</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-danger" data-gact="del" data-idx="${idx}">🗑</button>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll("input[data-gfield], select[data-gfield]").forEach((el) => {
+        el.addEventListener("change", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.gfield;
+          proj.gear[idx][field] = field === "qty" ? Math.max(1, Number(e.target.value) || 1) : e.target.value;
+          saveState();
+          renderExport();
+        });
+      });
+
+      container.querySelectorAll("[data-gact]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          const idx = Number(e.currentTarget.dataset.idx);
+          const act = e.currentTarget.dataset.gact;
+          if (act === "toggle") proj.gear[idx].done = e.currentTarget.checked;
+          if (act === "del") proj.gear.splice(idx, 1);
+          saveState();
+          renderGear();
+          renderExport();
+        });
+      });
+    }
+
+    function renderExport() {
+      const proj = getActiveProject();
+      const filterSel = document.getElementById("staffFilterSelect");
+      const currentFilter = filterSel.value || "__ALL__";
+
+      const staffSet = new Set();
+      proj.cues.forEach((c) => {
+        if (c.staff && c.staff.trim()) staffSet.add(c.staff.trim());
+      });
+
+      filterSel.innerHTML = `<option value="__ALL__">${escapeHtml(t("opt_all_staff"))}</option>`;
+      staffSet.forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = st;
+        if (st === currentFilter) opt.selected = true;
+        filterSel.appendChild(opt);
+      });
+
+      const activeFilter = filterSel.value || "__ALL__";
+      const lines = [];
+      lines.push(`=== ${proj.name} ===`);
+      lines.push(`[Filter: ${activeFilter === "__ALL__" ? t("opt_all_staff") : activeFilter}]`);
+      lines.push("");
+
+      proj.cues.forEach((c) => {
+        if (activeFilter !== "__ALL__" && (c.staff || "").trim() !== activeFilter) return;
+        const endStr = formatMinToTime(parseTimeToMin(c.start) + (Number(c.dur) || 0));
+        lines.push(`${c.start}-${endStr} (${c.dur}m) | ${c.title} [${c.staff || "-"}]`);
+        if (c.memo) lines.push(`   ↳ ${c.memo}`);
+      });
+
+      if (activeFilter === "__ALL__" && proj.gear.length > 0) {
+        lines.push("");
+        lines.push("--- GEAR CHECKLIST ---");
+        proj.gear.forEach((g) => {
+          const tagLabel = g.tag === "venue" ? t("tag_venue") : g.tag === "rental" ? t("tag_rental") : t("tag_own");
+          lines.push(`${g.done ? "[x]" : "[ ]"} ${g.name} ×${g.qty} (${tagLabel})`);
+        });
+      }
+
+      document.getElementById("exportPreviewArea").value = lines.join("\n");
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+        }
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    function triggerVibe(pattern) {
+      try {
+        if (prompterVibeEnabled && navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    function setPrompterLock(locked) {
+      prompterLocked = locked;
+      const lockBtn = document.getElementById("prompterLockBtn");
+      lockBtn.textContent = locked ? t("btn_unlock_hold") : t("btn_lock_screen");
+      lockBtn.className = locked ? "btn btn-sm btn-danger" : "btn btn-sm btn-primary";
+      ["prompterPauseBtn", "prompterCloseBtn", "prompterMsgSendBtn", "prompterMsgClearBtn", "prompterVibeBtn", "prompterMsgInput"].forEach((id) => {
+        document.getElementById(id).disabled = locked;
+      });
+    }
+
+    function openPrompter(cue) {
+      prompterCueId = cue.id;
+      prompterRemainingSec = Math.max(1, Number(cue.dur) || 1) * 60;
+      prompterPaused = false;
+      alerted3Min = false; alerted1Min = false; alerted0Min = false;
+      setPrompterLock(false);
+
+      document.getElementById("prompterCueTitle").textContent = cue.title;
+      document.getElementById("prompterCueNote").textContent = `${cue.staff || ""} ${cue.memo ? "｜" + cue.memo : ""}`;
+      document.getElementById("prompterFlashMsg").classList.remove("show");
+      document.getElementById("prompterOverlay").classList.add("open");
+
+      requestWakeLock();
+      updatePrompterUI();
+      if (prompterInterval) clearInterval(prompterInterval);
+      prompterInterval = setInterval(() => {
+        if (!prompterPaused) {
+          prompterRemainingSec--;
+          if (prompterRemainingSec === 180 && !alerted3Min) { alerted3Min = true; triggerVibe([200]); }
+          if (prompterRemainingSec === 60 && !alerted1Min) { alerted1Min = true; triggerVibe([250, 120, 250]); }
+          if (prompterRemainingSec === 0 && !alerted0Min) { alerted0Min = true; triggerVibe([500, 150, 500, 150, 500]); }
+          updatePrompterUI();
+        }
+      }, 1000);
+      renderSchedule();
+    }
+
+    function updatePrompterUI() {
+      const ov = document.getElementById("prompterOverlay");
+      ov.classList.remove("warn-yellow", "warn-red", "overtime-blink");
+      const absSec = Math.abs(prompterRemainingSec);
+      const mins = String(Math.floor(absSec / 60)).padStart(2, "0");
+      const secs = String(absSec % 60).padStart(2, "0");
+      document.getElementById("prompterDigits").textContent = `${prompterRemainingSec < 0 ? "-" : ""}${mins}:${secs}`;
+      if (prompterRemainingSec < 0) ov.classList.add("overtime-blink");
+      else if (prompterRemainingSec <= 60) ov.classList.add("warn-red");
+      else if (prompterRemainingSec <= 180) ov.classList.add("warn-yellow");
+    }
+
+    function closePrompter() {
+      if (prompterLocked) return;
+      if (prompterInterval) { clearInterval(prompterInterval); prompterInterval = null; }
+      prompterCueId = null;
+      releaseWakeLock();
+      document.getElementById("prompterOverlay").classList.remove("open");
+      renderSchedule();
+    }
+
+    function renderAll() {
+      renderProjectBar();
+      renderSchedule();
+      renderFinanceInputs();
+      renderGear();
+      renderExport();
+    }
+
+    async function copyText(text, toastMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(toastMsg);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(toastMsg);
+      }
+    }
+
+    function shareApp() {
+      const url = window.location.href;
+      const text = `${t("share_text")}\n${url}`;
+      if (navigator.share) {
+        navigator.share({ title: t("h1_title"), text: t("share_text"), url }).catch(() => copyText(text, t("toast_shared")));
+      } else {
+        copyText(text, t("toast_shared"));
+      }
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const d = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `thirddoor-backup-${d}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t("toast_json_exported"));
+    }
+
+    function importJsonBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+            state = parsed;
+            if (!state.projects.some((p) => p.id === state.activeProjectId)) {
+              state.activeProjectId = state.projects[0].id;
+            }
+            saveState();
+            renderAll();
+            showToast(t("toast_json_imported"));
+          } else {
+            showToast(t("toast_json_invalid"));
+          }
+        } catch (err) {
+          showToast(t("toast_json_invalid"));
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function init() {
+      loadState();
+      if (localStorage.getItem(THEME_KEY) === "dark") document.body.classList.add("dark-mode");
+
+      const savedLang = localStorage.getItem(LANG_KEY) || "auto";
+      document.getElementById("langSelect").value = savedLang;
+      applyLanguage(savedLang);
+
+      document.getElementById("langSelect").addEventListener("change", (e) => {
+        localStorage.setItem(LANG_KEY, e.target.value);
+        applyLanguage(e.target.value);
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        document.getElementById("themeToggleBtn").textContent = isDark ? t("btn_light_mode") : t("btn_dark_mode");
+      });
+
+      document.getElementById("shareAppBtn").addEventListener("click", shareApp);
+      document.getElementById("shareFromExportBtn").addEventListener("click", shareApp);
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+          if (btn.dataset.tab === "export") renderExport();
+        });
+      });
+
+      document.getElementById("projectSelect").addEventListener("change", (e) => {
+        state.activeProjectId = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("eventNameInput").addEventListener("input", (e) => {
+        getActiveProject().name = e.target.value;
+        saveState();
+        const opt = document.querySelector(`#projectSelect option[value="${state.activeProjectId}"]`);
+        if (opt) opt.textContent = e.target.value;
+      });
+
+      document.getElementById("newProjectBtn").addEventListener("click", () => {
+        const np = createDefaultProject(`新規イベント ${state.projects.length + 1}`);
+        state.projects.push(np);
+        state.activeProjectId = np.id;
+        saveState();
+        renderAll();
+        showToast(t("toast_saved"));
+      });
+
+      document.getElementById("cloneProjectBtn").addEventListener("click", () => {
+        const copy = JSON.parse(JSON.stringify(getActiveProject()));
+        copy.id = uid("proj");
+        copy.name = `${copy.name} (Copy)`;
+        copy.baseOffsetMin = 0;
+        copy.cues.forEach((c) => { c.id = uid("cue"); c.done = false; });
+        copy.gear.forEach((g) => { g.id = uid("gear"); g.done = false; });
+        state.projects.push(copy);
+        state.activeProjectId = copy.id;
+        saveState();
+        renderAll();
+        showToast(t("toast_cloned"));
+      });
+
+      document.getElementById("saveProjectBtn").addEventListener("click", () => {
+        saveState();
+        showToast(t("toast_saved"));
+      });
+
+      document.getElementById("deleteProjectBtn").addEventListener("click", () => {
+        if (state.projects.length <= 1) return;
+        state.projects = state.projects.filter((p) => p.id !== state.activeProjectId);
+        state.activeProjectId = state.projects[0].id;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", exportJsonBackup);
+      document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importJsonFileInput").click());
+      document.getElementById("importJsonFileInput").addEventListener("change", (e) => {
+        importJsonBackup(e.target.files[0]);
+        e.target.value = "";
+      });
+
+      document.getElementById("addCueBtn").addEventListener("click", () => {
+        const proj = getActiveProject();
+        const last = proj.cues[proj.cues.length - 1];
+        const nextStart = last ? formatMinToTime(parseTimeToMin(last.start) + (Number(last.dur) || 0)) : "13:00";
+        proj.cues.push({ id: uid("cue"), start: nextStart, dur: 15, title: "新規セクション", staff: "舞台進行", memo: "", done: false });
+        saveState();
+        renderSchedule();
+        renderExport();
+      });
+
+      document.getElementById("resetChecksBtn").addEventListener("click", () => {
+        const proj = getActiveProject();
+        proj.baseOffsetMin = 0;
+        proj.cues.forEach((c) => { c.done = false; });
+        saveState();
+        renderSchedule();
+      });
+
+      document.getElementById("addGearBtn").addEventListener("click", () => {
+        getActiveProject().gear.push({ id: uid("gear"), name: "新規機材・備品", qty: 1, tag: "own", cat: "onsite", done: false });
+        saveState();
+        renderGear();
+        renderExport();
+      });
+
+      document.getElementById("resetGearChecksBtn").addEventListener("click", () => {
+        getActiveProject().gear.forEach((g) => { g.done = false; });
+        saveState();
+        renderGear();
+        renderExport();
+        showToast(t("toast_gear_reset"));
+      });
+
+      document.getElementById("gearCatFilter").addEventListener("change", renderGear);
+      document.getElementById("staffFilterSelect").addEventListener("change", renderExport);
+
+      document.getElementById("copyCueSheetBtn").addEventListener("click", () => {
+        copyText(document.getElementById("exportPreviewArea").value, t("toast_copied"));
+      });
+
+      document.getElementById("printCueSheetBtn").addEventListener("click", () => window.print());
+
+      document.getElementById("copyFinanceBtn").addEventListener("click", () => {
+        const proj = getActiveProject();
+        const summary = [
+          `=== ${proj.name} ===`,
+          `${t("kpi_net_revenue")}: ${document.getElementById("kpiNetRevenue").textContent}`,
+          `${t("kpi_net_profit")}: ${document.getElementById("kpiNetProfit").textContent}`,
+          `${t("kpi_breakeven_pax")}: ${document.getElementById("kpiBreakevenPax").textContent}`,
+          `${t("kpi_needed_sponsor")}: ${document.getElementById("kpiNeededSponsor").textContent}`,
+          `${t("kpi_target_extra_pax")}: ${document.getElementById("kpiTargetExtraPax").textContent}`
+        ].join("\n");
+        copyText(summary, t("toast_finance_copied"));
+      });
+
+      bindFinanceInputs();
+
+      document.getElementById("prompterPauseBtn").addEventListener("click", () => { if (!prompterLocked) prompterPaused = !prompterPaused; });
+      document.getElementById("prompterCloseBtn").addEventListener("click", closePrompter);
+      document.getElementById("prompterVibeBtn").addEventListener("click", () => {
+        if (prompterLocked) return;
+        prompterVibeEnabled = !prompterVibeEnabled;
+        document.getElementById("prompterVibeBtn").textContent = prompterVibeEnabled ? t("btn_vibe_on") : t("btn_vibe_off");
+      });
+      document.getElementById("prompterMsgSendBtn").addEventListener("click", () => {
+        if (prompterLocked) return;
+        const msg = document.getElementById("prompterMsgInput").value.trim();
+        if (!msg) return;
+        const el = document.getElementById("prompterFlashMsg");
+        el.textContent = msg;
+        el.classList.add("show");
+        triggerVibe([300, 100, 300]);
+      });
+      document.getElementById("prompterMsgClearBtn").addEventListener("click", () => {
+        if (prompterLocked) return;
+        document.getElementById("prompterFlashMsg").classList.remove("show");
+        document.getElementById("prompterMsgInput").value = "";
+      });
+
+      const lockBtn = document.getElementById("prompterLockBtn");
+      const startHoldUnlock = () => {
+        if (!prompterLocked) return;
+        unlockHoldTimer = setTimeout(() => { setPrompterLock(false); triggerVibe([100]); }, 1000);
+      };
+      const cancelHoldUnlock = () => {
+        if (unlockHoldTimer) { clearTimeout(unlockHoldTimer); unlockHoldTimer = null; }
+      };
+      lockBtn.addEventListener("click", () => { if (!prompterLocked) setPrompterLock(true); });
+      lockBtn.addEventListener("pointerdown", startHoldUnlock);
+      lockBtn.addEventListener("pointerup", cancelHoldUnlock);
+      lockBtn.addEventListener("pointerleave", cancelHoldUnlock);
+      lockBtn.addEventListener("pointercancel", cancelHoldUnlock);
+
+      const termsModal = document.getElementById("termsModal");
+      const openTerms = () => termsModal.classList.add("open");
+      document.getElementById("openTermsFromNotice").addEventListener("click", openTerms);
+      document.getElementById("openTermsFromFooter").addEventListener("click", openTerms);
+      document.getElementById("closeTermsBtn").addEventListener("click", () => termsModal.classList.remove("open"));
+      termsModal.addEventListener("click", (e) => { if (e.target === termsModal) termsModal.classList.remove("open"); });
+    }
+
+    init();
+  </script>
+</body>
+</html>
